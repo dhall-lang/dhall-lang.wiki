@@ -198,7 +198,7 @@ whitespace/comments won't disturb the hash.
 
 ## Cross-site scripting (XSS)
 
-Another potential security breach would be using Dhall's import system to leak
+One potential security breach would be using Dhall's import system to leak
 information about your environment or exfiltrate data to an untrusted source.
 
 Revisiting our previous example:
@@ -212,12 +212,13 @@ in  { name = env:USER as Text
     } : ./schema.dhall
 ```
 
-... the host at `http://prelude.dhall-lang.org` would be able to detect when we
-are interpreting our Dhall program by detecting an HTTP request.  Leaking the
+... the host at `http://prelude.dhall-lang.org` would be able to detect the first
+time we interpret our Dhall program by detecting an HTTP request for
+`http://prelude.dhall-lang.org/Prelude/Text/concatSep`.  Leaking the
 presence of an HTTP request at least once is unavoidable if you do not control the
-web service hosting the URL.  However, once you protect an import with a semantic
-integrity check the import is permanently locally cached, so subsequent imports
-will no longer make outbound HTTP requests.
+web service hosting the URL.  However, when you protect an import with a semantic
+integrity check the import is permanently locally cached after the first request,
+so subsequent imports will no longer make outbound HTTP requests.
 
 Another potential attack vector is Dhall's support for custom HTTP/HTTPS headers.
 For example, you can import Dhall expressions from private GitHub repositories
@@ -269,8 +270,9 @@ the import path depends on a value within the configuration file).  This
 prevents information from being leaked through the requested path.  Similarly,
 the language does not permit conditional importing of values.  The interpreter
 is "strict" and always resolves imports regardless of whether the imported
-expressions are used. Therefore, the set of imports your program requests never
-changes and can't be used to leak program state.
+expressions are used. Therefore, the set of imports your program cannot be used
+to leak program state.  At most the imports will reveal what you have not yet
+locally cached, but nothing else.
 
 ## Same origin policy
 
