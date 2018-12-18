@@ -214,12 +214,12 @@ in  { name = env:USER as Text
 
 ... the host at `http://prelude.dhall-lang.org` would be able to detect when we
 are interpreting our Dhall program by detecting an HTTP request.  Leaking the
-presence or absence of an HTTP request is unavoidable if you do not control the
-web service hosting the URL.  However, this attack vector is pretty minor since
-you likely leak similar information from which Stack Overflow or GitHub pages
-you access from your development machine.
+presence of an HTTP request at least once is unavoidable if you do not control the
+web service hosting the URL.  However, once you protect an import with a semantic
+integrity check the import is permanently locally cached, so subsequent imports
+will no longer make outbound HTTP requests.
 
-A more likely attack vector is Dhall's support for custom HTTP/HTTPS headers.
+Another potential attack vector is Dhall's support for custom HTTP/HTTPS headers.
 For example, you can import Dhall expressions from private GitHub repositories
 by authorizing the request with a secure token, like this:
 
