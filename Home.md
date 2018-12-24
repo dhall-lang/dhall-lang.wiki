@@ -24,6 +24,11 @@ These posts explain the context and motivation behind the language:
 
 These guides help you get your hands dirty with working examples:
 
+*   [`dhall-lang.org`](https://dhall-lang.org/)
+
+    The official website for the language includes an interactive demo that
+    you can use to try out Dhall in your browser
+
 *   [[Getting started: Generate JSON or YAML|Getting started: Generate JSON or YAML]]
 
     Use Dhall to simplify large and repetitive JSON or YAML configuration files
