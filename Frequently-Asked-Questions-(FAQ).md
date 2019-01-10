@@ -131,3 +131,21 @@ Hola, John!
 Hello, Jane!
 Hola, Jane!
 ```
+
+## How does `dhall lint` differ from `dhall format`?
+
+`dhall lint`:
+
+* Removes unused `let` bindings
+
+* Consolidates nested `let` bindings to use a multiple-`let` binding
+
+  See: [Add support for `let` expressions with multiple `let` bindings](https://github.com/dhall-lang/dhall-lang/pull/266)
+
+* Replaces legacy `List`-like `Optional` literals with `Some` / `None` instead
+
+  See: [New `Some`/`None` constructors for `Optional` values ](https://github.com/dhall-lang/dhall-lang/pull/227)
+
+* Removes the `constructors` keyword
+
+  See: [Migration: Deprecation of constructors keyword](https://github.com/dhall-lang/dhall-lang/wiki/Migration%3A-Deprecation-of-constructors-keyword)
