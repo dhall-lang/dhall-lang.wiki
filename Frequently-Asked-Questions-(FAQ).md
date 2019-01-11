@@ -149,3 +149,17 @@ Hola, Jane!
 * Removes the `constructors` keyword
 
   See: [Migration: Deprecation of constructors keyword](https://github.com/dhall-lang/dhall-lang/wiki/Migration%3A-Deprecation-of-constructors-keyword)
+
+## How do I update nested fields in a record?
+
+You have to nest updates, like this:
+
+```haskell
+let example = { coordinate = { x = 5, y = 3 }, element = "Hg" }
+  
+in  example ⫽ { 
+      coordinate = example.coordinate ⫽ { 
+        x = example.coordinate.x + 1 
+      } 
+    } 
+```
