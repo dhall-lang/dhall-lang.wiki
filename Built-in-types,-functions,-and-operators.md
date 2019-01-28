@@ -1133,7 +1133,7 @@ Some 1
 ### Example
 
 ```bash
-$ dhall <<< 'Optional/fold Text (Some ["ABC"]) Text (λ(t : Text) → t) ""'
+$ dhall <<< 'Optional/fold Text (Some "ABC") Text (λ(t : Text) → t) ""'
 ```
 ```haskell
 Text
