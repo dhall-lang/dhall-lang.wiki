@@ -80,3 +80,9 @@ You will need to either:
 
 * create your own parallel versions of these tools, or:
 * [try to upstream your built-ins into the language](https://github.com/dhall-lang/dhall-lang/blob/master/.github/CONTRIBUTING.md#how-do-i-change-the-language)
+
+The general guidelines for adding new built-ins to the language are:
+
+* Keep built-ins easy to implement across language bindings
+* Prefer general purpose built-ins or built-ins appropriate for the task of program configuration
+* Design built-ins to catch errors as early as possible (i.e. when type-checking the configuration)
