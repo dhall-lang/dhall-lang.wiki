@@ -335,59 +335,59 @@ supports comments):
 -- example1.dhall
 
 let BSD-3-Clause =
-        λ(args : { year : Natural, author : Text })
-      → ''
-        Copyright ${Natural/show args.year} ${args.author}
-        
-        Redistribution and use in source and binary forms, with or without
-        modification, are permitted provided that the following conditions are met:
-        
-        1. Redistributions of source code must retain the above copyright notice, this
-           list of conditions and the following disclaimer.
-        
-        2. Redistributions in binary form must reproduce the above copyright notice,
-           this list of conditions and the following disclaimer in the documentation
-           and/or other materials provided with the distribution.
-        
-        3. Neither the name of the copyright holder nor the names of its contributors
-           may be used to endorse or promote products derived from this software without
-           specific prior written permission.
-        
-        THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
-        ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-        WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-        DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-        FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-        DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-        SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-        CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-        OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-        OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-        ''
+          \(args : { year : Natural, author : Text })
+      ->  ''
+          Copyright ${Natural/show args.year} ${args.author}
+          
+          Redistribution and use in source and binary forms, with or without
+          modification, are permitted provided that the following conditions are met:
+          
+          1. Redistributions of source code must retain the above copyright notice, this
+             list of conditions and the following disclaimer.
+          
+          2. Redistributions in binary form must reproduce the above copyright notice,
+             this list of conditions and the following disclaimer in the documentation
+             and/or other materials provided with the distribution.
+          
+          3. Neither the name of the copyright holder nor the names of its contributors
+             may be used to endorse or promote products derived from this software without
+             specific prior written permission.
+          
+          THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+          ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+          WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+          DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+          FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+          DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+          SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+          CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+          OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+          OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+          ''
 
 let MIT =
-        λ(args : { year : Natural, author : Text })
-      → ''
-        Copyright ${Natural/show args.year} ${args.author}
-        
-        Permission is hereby granted, free of charge, to any person obtaining a copy of
-        this software and associated documentation files (the "Software"), to deal in
-        the Software without restriction, including without limitation the rights to
-        use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
-        of the Software, and to permit persons to whom the Software is furnished to do
-        so, subject to the following conditions:
-        
-        The above copyright notice and this permission notice shall be included in all
-        copies or substantial portions of the Software.
-        
-        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-        SOFTWARE.
-        ''
+          \(args : { year : Natural, author : Text })
+      ->  ''
+          Copyright ${Natural/show args.year} ${args.author}
+          
+          Permission is hereby granted, free of charge, to any person obtaining a copy of
+          this software and associated documentation files (the "Software"), to deal in
+          the Software without restriction, including without limitation the rights to
+          use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+          of the Software, and to permit persons to whom the Software is furnished to do
+          so, subject to the following conditions:
+          
+          The above copyright notice and this permission notice shall be included in all
+          copies or substantial portions of the Software.
+          
+          THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+          IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+          FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+          AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+          LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+          OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+          SOFTWARE.
+          ''
 
 in  [ { name =
           "dhall"
@@ -426,6 +426,12 @@ use of comments
 Dhall supports anonymous functions using the following syntax:
 
 ```haskell
+\(inputName : inputType) -> output
+```
+
+... or using Unicode syntax:
+
+```haskell
 λ(inputName : inputType) → output
 ```
 
@@ -434,30 +440,10 @@ For example:
 ```
   The name of the function input is "args", short for "arguments"
   ↓
-λ(args : { year : Natural, author : Text }) → ...
+\(args : { year : Natural, author : Text }) -> ...
          ↑
          "args" is a record with two fields named "year" and "author"
 ```
-
----
-
-**User:** *"I can't type Unicode characters like `'λ'` and `'→'`"*
-
-Dhall supports ASCII equivalents of all Unicode characters, such as `\` instead
-of `λ` and `->` instead of `→`.  However, this tutorial will use Unicode
-everywhere because it's prettier.
-
-If you would like to try to type Unicode characters, you can follow these
-instructions for various platforms:
-
-* [Unicode input](https://en.wikipedia.org/wiki/Unicode_input)
-
-The Unicode code points for the above symbols are:
-
-* `λ (U+03BB)`
-* `→ (U+2192)`
-
----
 
 **User:** *"The license text is still too distracting.  Could we move it out of
 this configuration into another file?"*
@@ -470,62 +456,62 @@ files, like this:
 ```haskell
 -- BSD-3-Clause.dhall
 
-  λ(args : { year : Natural, author : Text })
-→ ''
-  Copyright ${Natural/show args.year} ${args.author}
-  
-  Redistribution and use in source and binary forms, with or without
-  modification, are permitted provided that the following conditions are met:
-  
-  1. Redistributions of source code must retain the above copyright notice, this
-     list of conditions and the following disclaimer.
-  
-  2. Redistributions in binary form must reproduce the above copyright notice,
-     this list of conditions and the following disclaimer in the documentation
-     and/or other materials provided with the distribution.
-  
-  3. Neither the name of the copyright holder nor the names of its contributors
-     may be used to endorse or promote products derived from this software without
-     specific prior written permission.
-  
-  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
-  ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-  WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-  DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-  FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-  DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-  SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-  CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-  ''
+    \(args : { year : Natural, author : Text })
+->  ''
+    Copyright ${Natural/show args.year} ${args.author}
+    
+    Redistribution and use in source and binary forms, with or without
+    modification, are permitted provided that the following conditions are met:
+    
+    1. Redistributions of source code must retain the above copyright notice, this
+       list of conditions and the following disclaimer.
+    
+    2. Redistributions in binary form must reproduce the above copyright notice,
+       this list of conditions and the following disclaimer in the documentation
+       and/or other materials provided with the distribution.
+    
+    3. Neither the name of the copyright holder nor the names of its contributors
+       may be used to endorse or promote products derived from this software without
+       specific prior written permission.
+    
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+    ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+    WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+    DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+    FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+    DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+    SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+    CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+    OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    ''
 ```
 
 ```haskell
 -- MIT.dhall
 
-  λ(args : { year : Natural, author : Text })
-→ ''
-  Copyright ${Natural/show args.year} ${args.author}
-  
-  Permission is hereby granted, free of charge, to any person obtaining a copy of
-  this software and associated documentation files (the "Software"), to deal in
-  the Software without restriction, including without limitation the rights to
-  use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
-  of the Software, and to permit persons to whom the Software is furnished to do
-  so, subject to the following conditions:
-  
-  The above copyright notice and this permission notice shall be included in all
-  copies or substantial portions of the Software.
-  
-  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-  SOFTWARE.
-  ''
+    \(args : { year : Natural, author : Text })
+->  ''
+    Copyright ${Natural/show args.year} ${args.author}
+    
+    Permission is hereby granted, free of charge, to any person obtaining a copy of
+    this software and associated documentation files (the "Software"), to deal in
+    the Software without restriction, including without limitation the rights to
+    use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+    of the Software, and to permit persons to whom the Software is furnished to do
+    so, subject to the following conditions:
+    
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+    
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+    ''
 ```
 
 ... and then refer to these files within our original configuration:
@@ -578,24 +564,24 @@ We can automate that away, too:
 -- example3.dhall
 
 let makePackage =
-        λ ( args
-          : { name :
-                Text
-            , author :
-                Text
-            , year :
-                Natural
-            , makeLicense :
-                { year : Natural, author : Text } → Text
-            }
-          )
-      → { name =
-            args.name
-        , author =
-            args.author
-        , license =
-            args.makeLicense { year = args.year, author = args.author }
-        }
+          \ ( args
+            : { name :
+                  Text
+              , author :
+                  Text
+              , year :
+                  Natural
+              , makeLicense :
+                  { year : Natural, author : Text } -> Text
+              }
+            )
+      ->  { name =
+              args.name
+          , author =
+              args.author
+          , license =
+              args.makeLicense { year = args.year, author = args.author }
+          }
 
 in  [ makePackage
       { name =
@@ -655,24 +641,24 @@ with the same function (such as `makePackage`):
 let map = https://prelude.dhall-lang.org/List/map
 
 let makePackage =
-        λ ( args
-          : { name :
-                Text
-            , author :
-                Text
-            , year :
-                Natural
-            , makeLicense :
-                { year : Natural, author : Text } → Text
-            }
-          )
-      → { name =
-            args.name
-        , author =
-            args.author
-        , license =
-            args.makeLicense { year = args.year, author = args.author }
-        }
+          \ ( args
+            : { name :
+                  Text
+              , author :
+                  Text
+              , year :
+                  Natural
+              , makeLicense :
+                  { year : Natural, author : Text } -> Text
+              }
+            )
+      ->  { name =
+              args.name
+          , author =
+              args.author
+          , license =
+              args.makeLicense { year = args.year, author = args.author }
+          }
 
 in  map
     { name :
@@ -682,7 +668,7 @@ in  map
     , year :
         Natural
     , makeLicense :
-        { year : Natural, author : Text } → Text
+        { year : Natural, author : Text } -> Text
     }
     { name : Text, author : Text, license : Text }
     makePackage
@@ -777,6 +763,13 @@ let map : ∀(a : Type) → ∀(b : Type) → (a → b) → List a → List b
 
 ... and the result is the output list
 
+Note: The ASCII analog of `∀` is `forall`, so we could also have written the
+type of `map` as:
+
+```
+forall (a : Type) -> forall (b : Type) -> (a -> b) -> List a -> List b
+```
+
 You can browse the latest version of the Prelude online by visiting:
 
 * [http://prelude.dhall-lang.org/](http://prelude.dhall-lang.org/)
@@ -803,8 +796,7 @@ You can use `let` expressions to define "type synonyms":
 ```haskell
 -- example5.dhall
 
-let map =
-      https://prelude.dhall-lang.org/List/map
+let map = https://prelude.dhall-lang.org/List/map
 
 let Input =
       { name :
@@ -814,20 +806,20 @@ let Input =
       , year :
           Natural
       , makeLicense :
-          { year : Natural, author : Text } → Text
+          { year : Natural, author : Text } -> Text
       }
 
 let Output = { name : Text, author : Text, license : Text }
 
 let makePackage =
-        λ(args : Input)
-      → { name =
-            args.name
-        , author =
-            args.author
-        , license =
-            args.makeLicense { year = args.year, author = args.author }
-        }
+          \(args : Input)
+      ->  { name =
+              args.name
+          , author =
+              args.author
+          , license =
+              args.makeLicense { year = args.year, author = args.author }
+          }
 
 in  map
     Input
@@ -883,7 +875,7 @@ in  map
 , year :
     Natural
 , makeLicense :
-    { year : Natural, author : Text } → Text
+    { year : Natural, author : Text } -> Text
 }
 ```
 
@@ -900,14 +892,14 @@ in  map
 let map = https://prelude.dhall-lang.org/List/map
 
 let makePackage =
-        λ(args : ./Input.dhall)
-      → { name =
-            args.name
-        , author =
-            args.author
-        , license =
-            args.makeLicense { year = args.year, author = args.author }
-        }
+          \(args : ./Input.dhall)
+      ->  { name =
+              args.name
+          , author =
+              args.author
+          , license =
+              args.makeLicense { year = args.year, author = args.author }
+          }
 
 in  map
     ./Input.dhall
@@ -1055,7 +1047,7 @@ import Dhall
 
 main :: IO ()
 main = do
-    twice <- input auto "λ(x : Integer) → [x, x]" :: IO (Integer -> Vector Integer)
+    twice <- input auto "\\(x : Integer) -> [x, x]" :: IO (Integer -> Vector Integer)
     print (twice 5) -- prints: "[5,5]"
 ```
 
