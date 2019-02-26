@@ -141,12 +141,12 @@ Dhall configuration:
 -- config0.dhall
 
 let ordinaryUser =
-        λ(user : Text)
-      → let privateKey = "/home/${user}/.ssh/id_rsa"
-        
-        let publicKey = "${privateKey}.pub"
-        
-        in  { privateKey = privateKey, publicKey = publicKey, user = user }
+          \(user : Text)
+      ->  let privateKey = "/home/${user}/.ssh/id_rsa"
+          
+          let publicKey = "${privateKey}.pub"
+          
+          in  { privateKey = privateKey, publicKey = publicKey, user = user }
 
 in  [ ordinaryUser "john"
     , ordinaryUser "jane"
@@ -204,12 +204,12 @@ Now adding a new user like `alice` is a one-line change since we can reuse our
 -- config1.dhall
 
 let ordinaryUser =
-        λ(user : Text)
-      → let privateKey = "/home/${user}/.ssh/id_rsa"
-        
-        let publicKey = "${privateKey}.pub"
-        
-        in  { privateKey = privateKey, publicKey = publicKey, user = user }
+          \(user : Text)
+      ->  let privateKey = "/home/${user}/.ssh/id_rsa"
+          
+          let publicKey = "${privateKey}.pub"
+          
+          in  { privateKey = privateKey, publicKey = publicKey, user = user }
 
 in  [ ordinaryUser "john"
     , ordinaryUser "jane"
@@ -232,22 +232,22 @@ change:
 -- config2.dhall
 
 let ordinaryUser =
-        λ(user : Text)
-      → let home = "/home/${user}"
-        
-        let privateKey = "${home}/.ssh/id_rsa"
-        
-        let publicKey = "${privateKey}.pub"
-        
-        in  { home =
-                home
-            , privateKey =
-                privateKey
-            , publicKey =
-                publicKey
-            , user =
-                user
-            }
+          \(user : Text)
+      ->  let home = "/home/${user}"
+          
+          let privateKey = "${home}/.ssh/id_rsa"
+          
+          let publicKey = "${privateKey}.pub"
+          
+          in  { home =
+                  home
+              , privateKey =
+                  privateKey
+              , publicKey =
+                  publicKey
+              , user =
+                  user
+              }
 
 in  [ ordinaryUser "john"
     , ordinaryUser "jane"
