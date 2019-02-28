@@ -1,5 +1,9 @@
 This section covers confirmed uses of Dhall in production.  You can open an issue if you would like to list your company or tool here:
 
+## [Advanced Telematic Systems GmbH](https://www.atsgarage.com/)
+
+Open sourced their [Dhall bindings to GoCD](https://github.com/advancedtelematic/gocd-dhall-example)
+
 ## [AlasConnect](http://alasconnect.com/)
 
 Uses Haskell bindings to Dhall to configure application servers
