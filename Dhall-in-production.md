@@ -16,6 +16,10 @@ Uses `dhall-haskell` to persist user configuration between command line interfac
 
 Uses Dhall to configure command-line applications (i.e. as an alternative to a JSON configuration)
 
+## [Coralogix](https://coralogix.com/)
+
+Open sourced their [Dhall bindings to Concourse CI](https://github.com/coralogix/dhall-concourse)
+
 ## [Eta](https://eta-lang.org/)
 
 The Eta programming language supports Dhall for configuring their build tool, Etlas
