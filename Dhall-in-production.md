@@ -1,4 +1,16 @@
-This section covers confirmed uses of Dhall in production.  You can open an issue if you would like to list your company or tool here:
+This section covers confirmed uses of Dhall in production, including official integrations with other tools/ecosystems and use within companies.  You can open an issue if you would like to list your company or tool here:
+
+# Integrations
+
+## [Eta](https://eta-lang.org/)
+
+The Eta programming language supports Dhall for configuring their build tool, Etlas
+
+## [PureScript Package Sets](https://github.com/purescript/package-sets)
+
+PureScript's default global package set is defined as a large Dhall configuration file that can be locally overridden
+
+# Companies
 
 ## [Advanced Telematic Systems GmbH](https://www.atsgarage.com/)
 
@@ -23,10 +35,6 @@ Uses Dhall to configure command-line applications (i.e. as an alternative to a J
 ## [Coralogix](https://coralogix.com/)
 
 Open sourced their [Dhall bindings to Concourse CI](https://github.com/coralogix/dhall-concourse)
-
-## [Eta](https://eta-lang.org/)
-
-The Eta programming language supports Dhall for configuring their build tool, Etlas
 
 ## [Formation](https://formation.ai/)
 
