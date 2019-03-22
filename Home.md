@@ -57,6 +57,10 @@ These cookbooks teach you how to solve specific tasks:
 
     Migrate your code to remove the obsolete `constructors` keyword
 
+*   [[Migration: Deprecation of old Optional literal syntax|Migration: Deprecation of old Optional literal syntax]]
+
+    Migrate your code to remove obsolete `List`-like `Optional` literals
+
 *   [[How to translate recursive code to Dhall|How to translate recursive code to Dhall]]
 
     Embed recursive data types and functions in a non-recursive language
