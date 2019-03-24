@@ -31,18 +31,18 @@ The `constructors` keyword is being phased out in three steps:
 
 *   Phase 1 - Allow accessing constructors as fields of the union types
 
-    * Standard version: [`4.0.0`](https://github.com/dhall-lang/dhall-lang/releases)
-    * `dhall` version: [`1.19.0`](https://github.com/dhall-lang/dhall-haskell/releases)
-    * `dhall-to-json`/`dhall-to-yaml` version: [`1.2.5`](https://github.com/dhall-lang/dhall-haskell/releases)
+    * Standard version: [`4.0.0`](https://github.com/dhall-lang/dhall-lang/releases/tag/v4.0.0)
+    * `dhall` version: [`1.19.0`](https://github.com/dhall-lang/dhall-haskell/releases/tag/1.19.0)
+    * `dhall-to-json`/`dhall-to-yaml` version: 1.2.5
 
     The first phase is backwards compatible, adding support for accessing constructors directly from a
     union type without changing the behavior of the `constructors` key word.
 
 *   Phase 2 - `constructors x = x`
 
-    * Standard version: 5.0.0 (Not yet released)
-    * `dhall` version: 1.20.0 (Not yet released)
-    * `dhall-to-json`/`dhall-to-yaml` version: Most likely 1.2.6 (Not yet released)
+    * Standard version: [5.0.0](https://github.com/dhall-lang/dhall-lang/releases/tag/v5.0.0)
+    * `dhall` version: [1.20.0](https://github.com/dhall-lang/dhall-haskell/releases/tag/1.20.0)
+    * `dhall-to-json`/`dhall-to-yaml` version: 1.2.6
 
     The second phase slightly breaks backwards compatibility by changing the constructors keyword
     to behaves as if it were the identity function for both type-checking and normalization
@@ -91,9 +91,9 @@ The `constructors` keyword is being phased out in three steps:
 
 *   Phase 3 - Remove the `constructors` keyword
 
-    * Standard version: 6.0.0 (Not yet released)
-    * `dhall` version: 1.21.0 (Not yet released)
-    * `dhall-to-json`/`dhall-to-yaml` version: Most likely 1.2.7 (Not yet released)
+    * Standard version: [6.0.0](https://github.com/dhall-lang/dhall-lang/releases/tag/v6.0.0)
+    * `dhall` version: [1.21.0](https://github.com/dhall-lang/dhall-haskell/releases/tag/1.21.0)
+    * `dhall-to-json`/`dhall-to-yaml` version: 1.2.7
 
     This change is strongly backwards-incompatible by removing support for the `constructors` keyword, breaking
     all code that still uses the keyword.
