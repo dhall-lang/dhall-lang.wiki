@@ -38,7 +38,7 @@ The old `Optional` literal syntax will be phased out in two steps:
 * Phase 2 - Remove the old `List`-like `Optional` literals
 
   * Standard version: 8.0.0 (Not yet released)
-  * `dhall` version: 1.23 (Not yet released)
+  * `dhall` version: 1.24 (Not yet released)
   * `dhall-to-json` version: Most likely 1.2.9 (Not yet released)
 
   This change is strongly backwards incompatible by removing support for the old `List`-like syntax for `Optional` literals, breaking all code that still uses the old syntax.
