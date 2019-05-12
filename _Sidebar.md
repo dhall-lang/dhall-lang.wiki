@@ -12,6 +12,7 @@
     * [[Migration: Swapped syntax for Natural numbers and Integers|Migration: Swapped syntax for Natural numbers and Integers]]
     * [[Migration: Deprecation of constructors keyword|Migration: Deprecation of constructors keyword]]
     * [[Migration: Deprecation of old Optional literal syntax|Migration: Deprecation of old Optional literal syntax]]
+    * [[Migration: Deprecation of old union literal syntax|Migration: Deprecation of old union literal syntax]]
     * [[How to translate recursive code to Dhall|How to translate recursive code to Dhall]]
     * [[How to add a new built in function|How to add a new built in function]]
     * [[How to type-check and normalize incomplete code|How to type-check and normalize incomplete code]]
