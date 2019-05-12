@@ -61,6 +61,10 @@ These cookbooks teach you how to solve specific tasks:
 
     Migrate your code to remove obsolete `List`-like `Optional` literals
 
+*   [[Migration: Deprecation of old union literal syntax|Migration: Deprecation of old union literal syntax]]
+
+    Migrate your code to remove the old union literal syntax
+
 *   [[How to translate recursive code to Dhall|How to translate recursive code to Dhall]]
 
     Embed recursive data types and functions in a non-recursive language
