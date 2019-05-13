@@ -1,0 +1,26 @@
+A list of awesome things in the Dhall ecosystem.
+
+# Language Bindings
+
+* [Clojure](https://github.com/f-f/dhall-clj)
+* [Haskell](https://github.com/dhall-lang/dhall-haskell)
+* [Ruby](https://git.sr.ht/~singpolyma/dhall-ruby)
+
+# Integrations
+
+* [Ruby on Rails](https://git.sr.ht/~singpolyma/dhall-rails)
+
+# Libraries
+
+* [Prelude](http://prelude.dhall-lang.org) - the basics
+* [Dada](https://github.com/sellout/dada) - recursion schemes
+
+# Formats
+
+* [JSON](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-json)
+* [YAML](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-json)
+* [Kubernetes](https://github.com/dhall-lang/dhall-kubernetes)
+* [Cabal](https://github.com/dhall-lang/dhall-to-cabal)
+* [Nethack](https://github.com/dhall-lang/dhall-nethack)
+* [Nix](https://github.com/dhall-lang/dhall-nix)
+* [GNU Bash](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-bash)
