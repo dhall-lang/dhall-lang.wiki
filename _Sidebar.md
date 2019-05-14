@@ -3,6 +3,7 @@
     * [[Programmable configuration files|Programmable configuration files]]
     * [[Safety guarantees|Safety guarantees]]
     * [[Dhall in production|Dhall in production]]
+    * [[Design choices|Design choices]]
 * Tutorials
     * [[Getting started: Generate JSON or YAML|Getting started: Generate JSON or YAML]]
     * [`dhall-nethack`](https://github.com/dhall-lang/dhall-nethack)
