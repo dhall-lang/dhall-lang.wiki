@@ -14,6 +14,7 @@ A list of awesome things in the Dhall ecosystem.
 
 * [Prelude](http://prelude.dhall-lang.org) - the basics
 * [Dada](https://github.com/sellout/dada) - recursion schemes
+* [Bhat](https://github.com/FormationAI/dhall-bhat/) - abstractions
 
 # Formats
 
