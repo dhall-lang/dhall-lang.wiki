@@ -20,6 +20,10 @@ These posts explain the context and motivation behind the language:
 
     Example commercial use cases for Dhall
 
+*   [[Design choices|Design choices]]
+
+    Read this if you're interested in the motivation behind various language design choices
+
 ## Tutorials
 
 These guides help you get your hands dirty with working examples:
