@@ -138,7 +138,7 @@ but cannot do anything interesting with them.
 ## No dictionaries/maps/hashes
 
 This is a consequence of Dhall values (especially `Text`) not being
-incomparable so you cannot detect duplicate keys.  The closest Dhall
+comparable so you cannot detect duplicate keys.  The closest Dhall
 data type would be an association list of the following type:
 
 ```haskell
