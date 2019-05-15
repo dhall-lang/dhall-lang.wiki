@@ -34,14 +34,118 @@ These decisions usually fall into one of the following categories:
   that use case.  Sometimes we'll turn down a feature request if it adds
   complexity to the language without getting us any closer to displacing YAML.
 
-## Comparisons
+In addition to those broad rules of thumb, the following choices deserve
+explicit mention.
 
-There are no comparison operators in the language, except for equality on Booleans.  This is an intentional choice to push users to model their domain data as more powerful types (such as unions) rather than rely on conditionals.
+## Text manipulation
 
-## Text Manipulation
+The only text manipulation allowed is concatenation.  Other than that, `Text`
+values are opaque and there is no way to introspect them.  For example, you
+cannot compare `Text` values for equality, nor can you compute their
+length.
 
-The only text manipulation allowed is concatenation, to avoid trying to treat text as having structure.  If a user needs structure, there are structured data types.
+The motivation behind this is to encourage the use of more structured
+representations that catch errors at type-checking time instead of silently
+failing at runtime .  For example, instead of this code:
+
+```haskell
+-- NOTE: This is not valid Dhall code
+
+let isWeekDay
+    : String -> Bool
+    =     \(d : String)
+      ->      d == "Monday"
+          ||  d == "Tuesday"
+          ||  d == "Wednesday"
+          ||  d == "Thursday"
+          ||  d == "Friday"
+
+in  isWeekDay "thursday" -- Oops!
+```
+
+You would instead write this code:
+
+```haskell
+let DayOfWeek =
+      < Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday >
+
+let isWeekDay
+    : DayOfWeek -> Bool
+    =     \(d : DayOfWeek)
+      ->  merge
+          { Sunday =
+              False
+          , Monday =
+              True
+          , Tuesday =
+              True
+          , Wednesday =
+              True
+          , Thursday =
+              True
+          , Friday =
+              True
+          , Saturday =
+              True
+          }
+          d
+
+in  isWeekDay DayOfWeek.Thursday
+```
+
+## Operators
+
+All of the operators in the language are associative, meaning that for
+any operator (which we will denote `x`), the following property holds:
+
+```haskell
+(x + y) + z = x + (y + z)
+```
+
+... and every operator has an identity value (which we will denote `0`),
+such that:
+
+```haskell
+x + 0 = x
+
+0 + x = x
+```
+
+For example, the identity value for the `*` operator is `1`, the identity
+value for the `∧` operator is `{=}`, and the identity value for `==` is
+`True`.
+
+This also implies that the type of each operator's result is the type of its
+input arguments.  For example, this is why the `==` operator only works on
+values of type `Bool` and does not work on values of type `Text` (nor any other
+type).
 
 ## Arithmetic
 
-There is no arithmetic on integers or floating point numbers.  Natural numbers support only addition and multiplication.  This is because these operations are well-defined at all points, whereas division or subtraction of naturals are not.
+You cannot perform arithmetic on `Integer`s or `Double`s.  Only `Natural`
+numbers support arithmetic and even they only support addition and
+multiplication, because those operations are associative and well-defined for
+all possible inputs.
+
+`Natural`s hold a privileged status within the language because functions based
+on `Natural`s tend be "corner-case-free", meaning that they gracefully handle
+all possible inputs.
+
+`Integer` and `Double`s are opaque values as far as the language is concerned,
+meaning that a Dhall configuration file can hold them and shuffle them around,
+but cannot do anything interesting with them.
+
+## No dictionaries/maps/hashes
+
+This is a consequence of Dhall values (especially `Text`) not being
+incomparable so you cannot detect duplicate keys.  The closest Dhall
+data type would be an association list of the following type:
+
+```haskell
+[ { mapKey : Text, mapValue : a } ]
+```
+
+In fact, tools like `dhall-to-json` will recognize values of this type and
+convert them to maps in the target configuration format (such as JSON).
+
+Dhall also doesn't support sets, for the same reason.
