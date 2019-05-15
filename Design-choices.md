@@ -86,7 +86,7 @@ let isWeekDay
           , Friday =
               True
           , Saturday =
-              True
+              False
           }
           d
 
