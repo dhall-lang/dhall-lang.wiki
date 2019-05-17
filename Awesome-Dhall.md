@@ -2,12 +2,22 @@ A list of awesome things in the Dhall ecosystem.
 
 # Language Bindings
 
-* [Clojure](https://github.com/f-f/dhall-clj)
+## Complete
+
 * [Haskell](https://github.com/dhall-lang/dhall-haskell)
+* [Java - via Eta](https://github.com/eta-lang/dhall-eta)
 * [Ruby](https://git.sr.ht/~singpolyma/dhall-ruby)
+
+## In progress
+
+* [Clojure](https://github.com/f-f/dhall-clj)
+* [Purescript](https://github.com/MonoidMusician/dhall-purescript)
+* [Python](https://github.com/SupraSummus/dhall-python)
+* [Rust](https://github.com/Nadrieril/dhall-rust)
 
 # Integrations
 
+* [Etlas](https://github.com/eta-lang/dhall-to-etlas)
 * [Ruby on Rails](https://git.sr.ht/~singpolyma/dhall-rails)
 
 # Libraries
