@@ -488,11 +488,11 @@ specifying what do to if the value is absent, typically by using
 `Optional/fold`:
 
 ```haskell
-  \(o : Optional Natural)
-  -- Default `x` to `0` if `x` is absent
-→ let x = Optional/fold Natural o Natural (λ(n : Natural) → n) 0
+    \(o : Optional Natural)
+    -- Default `x` to `0` if `x` is absent
+->  let x = Optional/fold Natural o Natural (\(n : Natural) -> n) 0
 
-  in  x + 3
+    in  x + 3
 ```
 
 This benefit also applies to your configuration file's schema.  If your
