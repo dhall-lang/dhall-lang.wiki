@@ -261,9 +261,9 @@ the import path depends on a value within the configuration file).  This
 prevents information from being leaked through the requested path.  Similarly,
 the language does not permit conditional importing of values.  The interpreter
 is "strict" and always resolves imports regardless of whether the imported
-expressions are used. Therefore, the set of imports your program cannot be used
-to leak program state.  At most the imports will reveal what you have not yet
-locally cached, but nothing else.
+expressions are used. Therefore, the set of imports your program fetches cannot
+be used to leak program state.  At most the imports will reveal what you have
+not yet locally cached, but nothing else.
 
 ## Same origin policy
 
