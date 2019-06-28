@@ -314,9 +314,8 @@ representation.
 
 We can see the resemblance to a configuration file format if we "normalize" our
 Dhall expression by evaluating everything without converting to JSON.  We can do
-this using the `dhall` executable which evaluates the Dhall expression and
-prints the type of the expression (to standard error) followed by the result of
-evaluating the expression:
+this using the `dhall` executable which reads a Dhall expression from standard
+input, evaluates the expression, and prints the result to standard output:
 
 ```bash
 $ dhall <<< './config2.dhall'
