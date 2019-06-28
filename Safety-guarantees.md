@@ -476,7 +476,7 @@ You will get a type error if you try to do so, such as in the following
 anonymous function:
 
 ```haskell
-λ(x : Optional Natural) → x + 3  -- Type error
+\(x : Optional Natural) → x + 3  -- Type error
 ```
 
 This is automatically an error even if you have not yet called the function
@@ -488,7 +488,7 @@ specifying what do to if the value is absent, typically by using
 `Optional/fold`:
 
 ```haskell
-  λ(o : Optional Natural)
+  \(o : Optional Natural)
   -- Default `x` to `0` if `x` is absent
 → let x = Optional/fold Natural o Natural (λ(n : Natural) → n) 0
 
