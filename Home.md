@@ -45,6 +45,10 @@ These guides help you get your hands dirty with working examples:
 
 These cookbooks teach you how to solve specific tasks:
 
+*   [[How to integrate Dhall|How to integrate Dhall]]
+
+    Quickly survey options for reading in Dhall configuration files
+
 *   [[Cheatsheet|Cheatsheet]]
 
     Ramp up quickly with a cheat sheet if you're already familiar with functional programming
