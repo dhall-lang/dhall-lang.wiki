@@ -1,6 +1,6 @@
 You can integrate the Dhall configuration language into your project in one of the following three ways:
 
-* Language support for reading Dhall configuration files
+* Language support for reading Dhall configuration files (this is the only way to get _complete_ support for Dhall, including invoking Dhall functions from your application)
 * An external `dhall-to-${FORMAT}` executable that transforms Dhall into another configuration format
 * The `dhall-to-text` tool combined with a pure Dhall function that renders your desired file format
 
