@@ -1,0 +1,75 @@
+You can integrate the Dhall configuration language into your project in one of the following three ways:
+
+* Language support for reading Dhall configuration files
+* An external `dhall-to-${FORMAT}` executable that transforms Dhall into another configuration format
+* The `dhall-to-text` tool combined with a pure Dhall function that renders your desired file format
+
+## Language support
+
+The following languages can read in Dhall configuration files directly using a package that natively implements Dhall:
+
+* [Clojure](https://github.com/f-f/dhall-clj) - Via the `dhall-clj` package
+* [Haskell](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall/README.md) - Via the `dhall` package
+* [Ruby](https://git.sr.ht/~singpolyma/dhall-ruby) - Via the `dhall-ruby` package
+
+The following languages can read in Dhall configuration files by building on top of one of the above three implementations:
+
+* [Eta](https://github.com/eta-lang/dhall-eta) - Via the Haskell implementation
+* [Java](https://github.com/eta-lang/dhall-eta) - The above Eta implementation also provides Java bindings
+* [Nix](https://github.com/dhall-lang/dhall-haskell/tree/master/dhall-nix) - Via the Haskell implementation
+
+The following language bindings are currently in progress:
+
+* [Go](https://github.com/philandstuff/dhall-golang) - Via the `dhall-golang` package
+* [Rust](https://github.com/Nadrieril/dhall-rust/blob/master/README.md) - Via the `dhall-rust` package
+* [PureScript](https://github.com/MonoidMusician/dhall-purescript/blob/master/README.md) - Via the `dhall-purescript` package
+
+The following integrations built on top of another implementation are still in progress:
+
+* [C](https://github.com/as-capabl/clay-dhall/blob/master/README.md) - Using the Haskell package as a shared library
+
+## External executable
+
+You can convert Dhall to one of the following configuration formats if your language does not natively support Dhall.
+
+* [YAML](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-json/README.md) - Via the `dhall-to-json` executable
+
+  You can also convert YAML to `dhall` using the `yaml-to-dhall` executable, for ease of migration
+
+* [JSON](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-json/README.md) - Via the `dhall-to-yaml` executable
+
+  You can also convert JSON to `dhall` using the `json-to-dhall` executable, for ease of migration
+
+* [Bash](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-bash/README.md) - Via the `dhall-to-bash` executable
+
+  Technically not a "configuration format", but many programs are configured via Bash scripts
+
+* [Kubernetes](https://github.com/dhall-lang/dhall-kubernetes/blob/master/README.md) - Via the `dhall-to-yaml` executable
+
+  `dhall-kubernetes` is a repository containing Kubernetes-related Dhall types and functions.  However, you still need to use `dhall-to-yaml` to generate the YAML configuration that Kubernetes expects since Kubernetes is not Dhall-aware
+
+* [Go](https://github.com/andrewchambers/go-dhallconfig/blob/master/README.md) - Via the `dhall-to-json` executable
+
+  This implementation invokes a `dhall-to-json` subprocess to convert a Dhall configuration file to JSON and then
+  read the JSON configuration into Go
+
+## Render within Dhall
+
+"Render within Dhall" is a special case of "External executable" where the external executable is `dhall-to-text`.  The difference is that the logic to generate a given configuration file format is implemented within Dhall (mainly for ease of distribution) and then the expression is interpreted and displayed using the `dhall-to-text` executable.
+
+For example:
+
+```dhall
+let JSON = https://raw.githubusercontent.com/dhall-lang/dhall-lang/master/Prelude/JSON/package.dhall
+
+in  JSON.render (JSON.array [ JSON.number 1.0, JSON.bool True ])
+```
+
+```bash
+$ dhall-to-text <<< './example.dhall' 
+[ 1.0, true ]
+```
+
+* [JSON](https://github.com/dhall-lang/dhall-lang/blob/master/Prelude/JSON/render) - Via the Dhall Prelude
+
+* [NetHack](https://github.com/dhall-lang/dhall-nethack) - Via the `dhall-nethack` repository
