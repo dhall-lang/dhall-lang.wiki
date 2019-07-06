@@ -8,6 +8,7 @@
     * [[Getting started: Generate JSON or YAML|Getting started: Generate JSON or YAML]]
     * [`dhall-nethack`](https://github.com/dhall-lang/dhall-nethack)
 * How-to guides
+    * [[How to integrate Dhall|How to integrate Dhall]]
     * [[Cheatsheet|Cheatsheet]]
     * [[Frequently Asked Questions (FAQ)|Frequently Asked Questions (FAQ)]]
     * [[Migration: Swapped syntax for Natural numbers and Integers|Migration: Swapped syntax for Natural numbers and Integers]]
