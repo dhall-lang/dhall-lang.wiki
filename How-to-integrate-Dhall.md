@@ -32,11 +32,11 @@ The following integrations built on top of another implementation are still in p
 
 You can convert Dhall to one of the following configuration formats if your language does not natively support Dhall.
 
-* [YAML](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-json/README.md) - Via the `dhall-to-json` executable
+* [YAML](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-json/README.md) - Via the `dhall-to-yaml` executable
 
   You can also convert YAML to `dhall` using the `yaml-to-dhall` executable, for ease of migration
 
-* [JSON](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-json/README.md) - Via the `dhall-to-yaml` executable
+* [JSON](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-json/README.md) - Via the `dhall-to-json` executable
 
   You can also convert JSON to `dhall` using the `json-to-dhall` executable, for ease of migration
 
