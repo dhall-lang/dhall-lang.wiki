@@ -6,6 +6,7 @@
     * [[Design choices|Design choices]]
 * Tutorials
     * [[Getting started: Generate JSON or YAML|Getting started: Generate JSON or YAML]]
+    * [[Learn Dhall in Y minutes|Learn Dhall in Y minutes]]
     * [`dhall-nethack`](https://github.com/dhall-lang/dhall-nethack)
 * How-to guides
     * [[How to integrate Dhall|How to integrate Dhall]]
