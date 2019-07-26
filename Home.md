@@ -37,6 +37,10 @@ These guides help you get your hands dirty with working examples:
 
     Use Dhall to simplify large and repetitive JSON or YAML configuration files
 
+*   [[Learn Dhall in Y minutes|Learn Dhall in Y minutes]]
+
+    Take a whirlwind tour of the language taught using one large Dhall file
+
 *   [`dhall-nethack`](https://github.com/dhall-lang/dhall-nethack)
 
     Study Dhall best practices in the context of the large and messy NetHack configuration format
