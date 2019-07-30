@@ -55,21 +55,25 @@ You can convert Dhall to one of the following configuration formats if your lang
 
 ## Render within Dhall
 
-"Render within Dhall" is a special case of "External executable" where the external executable is `dhall-to-text`.  The difference is that the logic to generate a given configuration file format is implemented within Dhall (mainly for ease of distribution) and then the expression is interpreted and displayed using the `dhall-to-text` executable.
+"Render within Dhall" is a special case of "External executable" where the external executable is the `dhall text` command (i.e. the `text` subcommand of the `dhall` executable).  The difference is that the logic to generate a given configuration file format is implemented within Dhall (mainly for ease of distribution) and then the expression is interpreted and displayed using the `dhall text` command.
 
 For example:
 
 ```dhall
+-- ./example.dhall
+
 let JSON = https://raw.githubusercontent.com/dhall-lang/dhall-lang/master/Prelude/JSON/package.dhall
 
 in  JSON.render (JSON.array [ JSON.number 1.0, JSON.bool True ])
 ```
 
 ```bash
-$ dhall-to-text <<< './example.dhall' 
+$ dhall text --file './example.dhall' 
 [ 1.0, true ]
 ```
 
 * [JSON](https://github.com/dhall-lang/dhall-lang/blob/master/Prelude/JSON/render) - Via the Dhall Prelude
+
+* [XML](https://github.com/dhall-lang/dhall-lang/blob/master/Prelude/XML/render) - Via the Dhall Prelude
 
 * [NetHack](https://github.com/dhall-lang/dhall-nethack) - Via the `dhall-nethack` repository
