@@ -34,11 +34,9 @@ You can convert Dhall to one of the following configuration formats if your lang
 
 * [YAML](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-json/README.md) - Via the `dhall-to-yaml` executable
 
-  You can also convert YAML to `dhall` using the `yaml-to-dhall` executable, for ease of migration
-
 * [JSON](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-json/README.md) - Via the `dhall-to-json` executable
 
-  You can also convert JSON to `dhall` using the `json-to-dhall` executable, for ease of migration
+* [XML](https://git.sr.ht/~singpolyma/dhall-xml-ruby) - Via the `dhall-to-xml` executable
 
 * [Bash](https://github.com/dhall-lang/dhall-haskell/blob/master/dhall-bash/README.md) - Via the `dhall-to-bash` executable
 
@@ -104,6 +102,8 @@ in  JSON.render (JSON.array [ JSON.number 1.0, JSON.bool True ])
 $ dhall text --file './json.dhall' 
 [ 1.0, true ]
 ```
+
+"Pure Dhall" integrations include:
 
 * [JSON](https://github.com/dhall-lang/dhall-lang/blob/master/Prelude/JSON/render) - Via the Dhall Prelude
 
