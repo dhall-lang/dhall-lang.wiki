@@ -20,18 +20,14 @@ records and functions.
 
 > **NOTE**: This tutorial assumes that you are using version 1.2.5 or later
 > of the `dhall-json` package.  Some of the following examples will not
-> work correctly for older versions of the package.  For more details, see:
->
-> [[Migration: Swapped syntax for Natural numbers and Integers|Migration: Swapped syntax for Natural numbers and Integers]]
->
-> [[Migration: Deprecation of constructors keyword|Migration: Deprecation of constructors keyword]]
+> work correctly for older versions because they rely on newer language features.
 
 You will need to install the `dhall-json` package, which provides both the
-`dhall-to-json` and `dhall-to-yaml` executables.  The following sections
-provide recommended installation instructions for Windows, OS X, and Linux
-operating systems:
+`dhall-to-json` and `dhall-to-yaml` executables.  You can download and install
+prebuilt executables for Windows, OS X, and Linux by following the instructions
+below for each platform.
 
-### Windows - Install a prebuilt executable
+### Windows
 
 Install [Git for Windows](http://gitforwindows.org/), which
 includes Git Bash: a command line environment complete with Unix utilities.
@@ -42,7 +38,7 @@ To install the latest stable release, visit the release page here:
 * [Releases - dhall-lang/dhall-haskell](https://github.com/dhall-lang/dhall-haskell/releases)
 
 ... and download `dhall-json-X.Y.Z-x86_64-windows.zip` replacing `X.Y.Z` with
-the latest version of `dhall-json`.
+the latest available version of `dhall-json`.
 
 Navigate to the directory where you downloaded the ZIP file and unzip the file
 by running:
@@ -78,41 +74,57 @@ $ dhall-to-json --help
 $ dhall-to-yaml --help
 ```
 
-### OS X - Install using Brew
+### OS X
 
-Run the following command to install the `dhall-json` package using `brew`:
+To install the latest stable release, visit the release page here:
 
-```bash
-$ brew install dhall-json
-```
+* [Releases - dhall-lang/dhall-haskell](https://github.com/dhall-lang/dhall-haskell/releases)
 
-That will install the executables underneath the `/usr/local/bin` directory,
-which should already be on your executable search `PATH` for most correctly
-configured systems.
-
-Run the following commands to verify that `brew` installed the executables:
+... and download `dhall-json-X.Y.Z-x86_64-macos.tar.bz2` replacing `X.Y.Z` with
+the latest available version of `dhall-json`.  Then navigate to the directory where you
+downloaded the archive and run:
 
 ```bash
-$ /usr/local/bin/dhall-to-json --help
-$ /usr/local/bin/dhall-to-yaml --help
+$ tar --extract --bzip2 --file dhall-json-*-x86_64-macos.tar.bz2
 ```
 
-... and then run the following commands to verify that the `dhall-to-json`
-executable is on your executable search `PATH`:
+That should create a `./bin` subdirectory underneath your current directory
+containing two executables:
+
+```bash
+$ ls ./bin
+dhall-to-json  dhall-to-yaml
+```
+
+Run the following commands to verify that the executables work:
+
+```bash
+$ ./bin/dhall-to-json --help
+$ ./bin/dhall-to-yaml --help
+```
+
+... and then copy those executables to `/usr/local/bin`:
+
+```bash
+$ cp ./bin/dhall-to-{json,yaml} /usr/local/bin
+```
+
+... and then run the following command to verify that the two
+executables are on your executable search `PATH`:
 
 ```bash
 $ dhall-to-json --help
 $ dhall-to-yaml --help
 ```
 
-### Linux - Install a prebuilt executable
+### Linux
 
 To install the latest stable release, visit the release page here:
 
 * [Releases - dhall-lang/dhall-haskell](https://github.com/dhall-lang/dhall-haskell/releases)
 
 ... and download `dhall-json-X.Y.Z-x86_64-linux.tar.bz2` replacing `X.Y.Z` with
-the latest version of `dhall-json`.  Then navigate to the directory where you
+the latest available version of `dhall-json`.  Then navigate to the directory where you
 downloaded the archive and run:
 
 ```bash
