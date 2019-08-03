@@ -55,7 +55,7 @@ You can convert Dhall to one of the following configuration formats if your lang
 
 ## Render within Dhall
 
-"Render within Dhall" is a special case of "External executable" where the external executable is the `dhall text` command (i.e. the `text` subcommand of the `dhall` executable).  The difference is that the logic to generate a given configuration file format is implemented within Dhall (mainly for ease of distribution) and then the expression is interpreted and displayed using the `dhall text` command.
+"Render within Dhall" is a special case of "External executable" where the external executable is the `dhall text` command (i.e. the `text` subcommand of the `dhall` executable).  The difference is that the logic to generate a given configuration file format is implemented within Dhall and then the expression is interpreted and displayed using the `dhall text` command.
 
 This can just mean templating an existing format, like markdown:
 
@@ -90,7 +90,7 @@ These are my favorite fruits:
 * banana
 ```
 
-... or you can provide a more structured integration with an integration, implemented in "pure Dhall".  For example, the Prelude natively supports rendering well-formed JSON using the same `dhall text` command:
+... or you can provide a more structured integration implemented in "pure Dhall".  For example, the Prelude natively supports rendering well-formed JSON using the same `dhall text` command:
 
 ```dhall
 -- ./json.dhall
