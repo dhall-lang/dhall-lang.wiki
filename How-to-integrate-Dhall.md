@@ -57,10 +57,43 @@ You can convert Dhall to one of the following configuration formats if your lang
 
 "Render within Dhall" is a special case of "External executable" where the external executable is the `dhall text` command (i.e. the `text` subcommand of the `dhall` executable).  The difference is that the logic to generate a given configuration file format is implemented within Dhall (mainly for ease of distribution) and then the expression is interpreted and displayed using the `dhall text` command.
 
-For example:
+This can just mean templating an existing format, like markdown:
 
 ```dhall
--- ./example.dhall
+-- ./template.dhall
+
+let Prelude = https://prelude.dhall-lang.org/package.dhall
+
+let toItem = \(item : Text) -> "* ${item}"
+
+let toList = Prelude.Text.concatMapSep "\n" Text toItem
+
+let fruits = [ "apple", "orange", "banana" ]
+
+in  ''
+    # About me
+
+    These are my favorite fruits:
+
+    ${toList fruits}
+    ''
+```
+
+```bash
+$ dhall text --file ./template.dhall
+# About me
+
+These are my favorite fruits:
+
+* apple
+* orange
+* banana
+```
+
+... or you can provide a more structured integration with an integration, implemented in "pure Dhall".  For example, the Prelude natively supports rendering well-formed JSON using the same `dhall text` command:
+
+```dhall
+-- ./json.dhall
 
 let JSON = https://raw.githubusercontent.com/dhall-lang/dhall-lang/master/Prelude/JSON/package.dhall
 
@@ -68,7 +101,7 @@ in  JSON.render (JSON.array [ JSON.number 1.0, JSON.bool True ])
 ```
 
 ```bash
-$ dhall text --file './example.dhall' 
+$ dhall text --file './json.dhall' 
 [ 1.0, true ]
 ```
 
