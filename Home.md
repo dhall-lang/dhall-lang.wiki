@@ -37,7 +37,7 @@ These guides help you get your hands dirty with working examples:
 
     Use Dhall to simplify large and repetitive JSON or YAML configuration files
 
-*   [[Learn Dhall in Y minutes|Learn Dhall in Y minutes]]
+*   [Learn Dhall in Y minutes](https://learnxinyminutes.com/docs/dhall/)
 
     Take a whirlwind tour of the language taught using one large Dhall file
 
