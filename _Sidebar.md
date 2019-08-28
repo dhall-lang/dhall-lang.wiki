@@ -21,6 +21,6 @@
     * [[How to type-check and normalize incomplete code|How to type-check and normalize incomplete code]]
 * References
     * [Grammar](https://github.com/dhall-lang/dhall-lang/blob/master/standard/dhall.abnf)
-    * [Semantics](https://github.com/dhall-lang/dhall-lang/blob/master/standard/semantics.md)
+    * [Semantics](https://github.com/dhall-lang/dhall-lang/blob/master/standard#semantics)
     * [[Built in types, functions, and operators|Built in types, functions, and operators]]
     * [Prelude](http://prelude.dhall-lang.org/)
