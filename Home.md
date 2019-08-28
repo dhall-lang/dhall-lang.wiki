@@ -97,7 +97,7 @@ These comprehensive resources cover details that other texts will gloss over:
 
     Machine-readable specification of the Dhall grammar
 
-*   [Semantics](https://github.com/dhall-lang/dhall-lang/blob/master/standard/semantics.md)
+*   [Semantics](https://github.com/dhall-lang/dhall-lang/blob/master/standard#semantics)
 
     Full specification of the language semantics
 
