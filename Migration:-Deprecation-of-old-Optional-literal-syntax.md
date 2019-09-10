@@ -37,9 +37,9 @@ The old `Optional` literal syntax will be phased out in two steps:
 
 * Phase 2 - Remove the old `List`-like `Optional` literals
 
-  * Standard version: 9.0.0 (Not yet released)
-  * `dhall` version: 1.25 (Not yet released)
-  * `dhall-to-json` version: Most likely 1.3.1 (Not yet released)
+  * Standard version: [9.0.0](https://github.com/dhall-lang/dhall-lang/releases/tag/v9.0.0)
+  * `dhall` version: [1.25](https://github.com/dhall-lang/dhall-haskell/releases/tag/1.25.0)
+  * `dhall-to-json` version: [1.4.0](https://hackage.haskell.org/package/dhall-json-1.4.0)
 
   This change is strongly backwards incompatible by removing support for the old `List`-like syntax for `Optional` literals, breaking all code that still uses the old syntax.
 
