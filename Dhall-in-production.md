@@ -36,6 +36,11 @@ Uses Dhall to configure command-line applications (i.e. as an alternative to a J
 
 Open sourced their [Dhall bindings to Concourse CI](https://github.com/coralogix/dhall-concourse)
 
+## [Earnest Research](https://www.earnestresearch.com/)
+
+Uses `dhall` and `dhall-kubernetes` to configure their Kubernetes infrastructure and
+open-sourced their bindings as [`dhall-packages`](https://github.com/EarnestResearch/dhall-packages)
+
 ## [Formation](https://formation.ai/)
 
 Uses Dhall customized with additional built-ins as a serializable domain-specific language
