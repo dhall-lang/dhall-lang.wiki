@@ -77,7 +77,7 @@ The old union literal syntax will be phased out in two steps:
 
   * Standard version: 10.0.0
   * Clojure implementation version: To be determined - no earlier than 0.3.0
-  * Haskell implementation version: To be determined - no earlier than 1.26.0
+  * Haskell implementation version: 1.26.0
   * Ruby implementation version: To be determined - no earlier than 0.3.0
 
   This change is strongly backwards incompatible by removing support for the old-style union literals.
