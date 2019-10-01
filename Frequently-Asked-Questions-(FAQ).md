@@ -118,13 +118,9 @@ Hola, Jane!
 
   See: [Add support for `let` expressions with multiple `let` bindings](https://github.com/dhall-lang/dhall-lang/pull/266)
 
-* Replaces legacy `List`-like `Optional` literals with `Some` / `None` instead
+* Fixes `let` bindings containing equivalences (`≡`) that were probably intended as assertions.
 
-  See: [New `Some`/`None` constructors for `Optional` values ](https://github.com/dhall-lang/dhall-lang/pull/227)
-
-* Removes the `constructors` keyword
-
-  See: [Migration: Deprecation of constructors keyword](https://github.com/dhall-lang/dhall-lang/wiki/Migration%3A-Deprecation-of-constructors-keyword)
+  See: [Add `dhall lint` support for fixing malformed assertions](https://github.com/dhall-lang/dhall-haskell/pull/1353)
 
 ## How do I update nested fields in a record?
 
