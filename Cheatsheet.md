@@ -54,6 +54,8 @@
 
     Natural/odd 2 = False
 
+    Natural/subtract 1 3 = 2
+
     Natural/show 2 = "2"
     ```
 
@@ -90,6 +92,8 @@
     "Interpolation: ${Natural/show 2}" = "Interpolation: 2"
 
     "ABC" ++ "DEF" = "ABCDEF"
+
+    Text/show "Hello, world!" = "\"Hello, world!\""
     ```
 
 ## Complex types
@@ -138,13 +142,15 @@
     ```haskell
     {=} : {}  -- Empty record value requires an `=` to distinguish it from empty record type
 
-    { foo = 1, bar = True } : { foo : Natural, bar : Bool }
+    { foo = 1, bar = Bool } : { foo : Natural, bar : Type }
 
-    { foo = 1, bar = True }.foo = 1
+    { foo = 1, bar = Bool }.foo = 1
 
-    { foo = { bar = True } } ∧ { foo = { baz = "Hi" } } = { foo = { bar = True, baz = "Hi" } }
+    { foo = { bar = Bool } } ∧ { foo = { baz = "Hi" } } = { foo = { bar = Bool, baz = "Hi" } }
 
-    { foo = 1, bar = True } ⫽ { bar = False } = { foo = 1, bar = False }
+    { foo : { bar : Type } } ⩓ { foo : { baz : Text } } = { foo : { bar : Type, baz : Text } }
+
+    { foo = 1, bar = Bool } ⫽ { bar = "Hi" } = { foo = 1, bar = "Hi" }
     ```
 
 *   Unions
