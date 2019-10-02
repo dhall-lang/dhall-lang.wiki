@@ -210,6 +210,16 @@
     let id = λ(a : Type) → λ(x : a) → x in id Natural 4 = 4
     ```
 
+*   Assertions
+
+    ```haskell
+    let example0 = assert : Natural/even 2 === True
+
+    let example1 = assert : Natural/even 2 ≡ True
+
+    in  "whatever"
+    ```
+
 *   Imports
 
     Imported paths or URLs are substituted for their contents:
