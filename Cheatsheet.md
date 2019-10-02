@@ -158,9 +158,9 @@
 *   Unions
 
     ```haskell
-    < Left = True | Right : Natural >, < Left : Bool | Right = 1 > : < Left : True | Right : Natural>
+    < Foo | Bar : Natural >.Foo, < Foo | Bar : Natural >.Bar 1 : < Foo | Bar : Natural >
 
-    merge { Left = λ(x : Bool) → x, Right = Natural/even } < Left : Bool | Right = 1 > = False
+    merge { Foo = False, Bar = Natural/even } < Foo | Bar : Natural >.Bar 2 = True
     ```
 
 ## Programming
