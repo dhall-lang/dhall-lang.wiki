@@ -66,6 +66,8 @@
     ```haskell
     …, -2, -1, +0, +1, +2, … : Integer
 
+    Integer/toDouble -3 = -3.0
+
     Integer/show +2 = "+2"
     ```
 
