@@ -61,22 +61,6 @@ These cookbooks teach you how to solve specific tasks:
 
     Common questions and workarounds for limitations of the language
 
-*   [[Migration: Swapped syntax for Natural numbers and Integers|Migration: Swapped syntax for Natural numbers and Integers]]
-
-    Migrate your code to support the change in syntax for `Natural` numbers and `Integer`s
-
-*   [[Migration: Deprecation of constructors keyword|Migration: Deprecation of constructors keyword]]
-
-    Migrate your code to remove the obsolete `constructors` keyword
-
-*   [[Migration: Deprecation of old Optional literal syntax|Migration: Deprecation of old Optional literal syntax]]
-
-    Migrate your code to remove obsolete `List`-like `Optional` literals
-
-*   [[Migration: Deprecation of old union literal syntax|Migration: Deprecation of old union literal syntax]]
-
-    Migrate your code to remove the old union literal syntax
-
 *   [[How to translate recursive code to Dhall|How to translate recursive code to Dhall]]
 
     Embed recursive data types and functions in a non-recursive language
@@ -88,6 +72,24 @@ These cookbooks teach you how to solve specific tasks:
 *   [[How to type-check and normalize incomplete code|How to type-check and normalize incomplete code]]
 
     Benefit from the language even when prototyping
+
+### Migrations
+
+*   [[Migration: Deprecation of old union literal syntax|Migration: Deprecation of old union literal syntax]]
+
+    Migrate your code to remove the old union literal syntax
+
+*   [[Migration: Deprecation of old Optional literal syntax|Migration: Deprecation of old Optional literal syntax]]
+
+    Migrate your code to remove obsolete `List`-like `Optional` literals
+
+*   [[Migration: Deprecation of constructors keyword|Migration: Deprecation of constructors keyword]]
+
+    Migrate your code to remove the obsolete `constructors` keyword
+
+*   [[Migration: Swapped syntax for Natural numbers and Integers|Migration: Swapped syntax for Natural numbers and Integers]]
+
+    Migrate your code to support the change in syntax for `Natural` numbers and `Integer`s
 
 ## References
 
