@@ -75,19 +75,19 @@ These cookbooks teach you how to solve specific tasks:
 
 ### Migrations
 
-*   [[Migration: Deprecation of old union literal syntax|Migration: Deprecation of old union literal syntax]]
+*   [[Deprecation of old union literal syntax|Migration: Deprecation of old union literal syntax]]
 
     Migrate your code to remove the old union literal syntax
 
-*   [[Migration: Deprecation of old Optional literal syntax|Migration: Deprecation of old Optional literal syntax]]
+*   [[Deprecation of old Optional literal syntax|Migration: Deprecation of old Optional literal syntax]]
 
     Migrate your code to remove obsolete `List`-like `Optional` literals
 
-*   [[Migration: Deprecation of constructors keyword|Migration: Deprecation of constructors keyword]]
+*   [[Deprecation of constructors keyword|Migration: Deprecation of constructors keyword]]
 
     Migrate your code to remove the obsolete `constructors` keyword
 
-*   [[Migration: Swapped syntax for Natural numbers and Integers|Migration: Swapped syntax for Natural numbers and Integers]]
+*   [[Swapped syntax for Natural numbers and Integers|Migration: Swapped syntax for Natural numbers and Integers]]
 
     Migrate your code to support the change in syntax for `Natural` numbers and `Integer`s
 
