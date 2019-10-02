@@ -12,13 +12,14 @@
     * [[How to integrate Dhall|How to integrate Dhall]]
     * [[Cheatsheet|Cheatsheet]]
     * [[Frequently Asked Questions (FAQ)|Frequently Asked Questions (FAQ)]]
-    * [[Migration: Swapped syntax for Natural numbers and Integers|Migration: Swapped syntax for Natural numbers and Integers]]
-    * [[Migration: Deprecation of constructors keyword|Migration: Deprecation of constructors keyword]]
-    * [[Migration: Deprecation of old Optional literal syntax|Migration: Deprecation of old Optional literal syntax]]
-    * [[Migration: Deprecation of old union literal syntax|Migration: Deprecation of old union literal syntax]]
     * [[How to translate recursive code to Dhall|How to translate recursive code to Dhall]]
     * [[How to add a new built in function|How to add a new built in function]]
     * [[How to type-check and normalize incomplete code|How to type-check and normalize incomplete code]]
+    * Migrations
+        * [[Deprecation of old union literal syntax|Migration: Deprecation of old union literal syntax]]
+        * [[Deprecation of old Optional literal syntax|Migration: Deprecation of old Optional literal syntax]] 
+        * [[Deprecation of constructors keyword|Migration: Deprecation of constructors keyword]]
+        * [[Swapped syntax for Natural numbers and Integers|Migration: Swapped syntax for Natural numbers and Integers]]
 * References
     * [Grammar](https://github.com/dhall-lang/dhall-lang/blob/master/standard/dhall.abnf)
     * [Semantics](https://github.com/dhall-lang/dhall-lang/blob/master/standard#semantics)
