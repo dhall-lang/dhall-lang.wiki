@@ -15,6 +15,7 @@ Dhall language.
     * [`Natural/even`](#function-naturaleven)
     * [`Natural/odd`](#function-naturalodd)
     * [`Natural/isZero`](#function-naturaliszero)
+    * [`Natural/subtract`](#function-naturalsubtract)
     * [`Natural/fold`](#function-naturalfold)
     * [`Natural/build`](#function-naturalbuild)
     * [`Natural/show`](#function-naturalshow)
@@ -479,6 +480,46 @@ Natural/isZero (x + y) = Natural/isZero x && Natural/isZero y
 Natural/isZero 1 = False
 
 Natural/isZero (x * y) = Natural/isZero x || Natural/isZero y
+```
+
+## Function: `Natural/subtract`
+
+### Examples
+
+```bash
+$ dhall <<< 'Natural/subtract 1 3'
+```
+```haskell
+Natural
+
+2
+```
+```bash
+$ dhall <<< 'Natural/subtract 3 1'
+```
+```haskell
+Natural
+
+0
+```
+
+### Type
+
+```
+──────────────────────────────────────────────────
+Γ ⊢ Natural/subtract : Natural → Natural → Natural
+```
+
+### Rules
+
+```haskell
+Natural/subtract 0 x = x
+
+Natural/subtract x 0 = 0
+
+Natural/subtract x x = 0
+
+Natural/subtract y (x + y) = x
 ```
 
 ## Function: `Natural/fold`
