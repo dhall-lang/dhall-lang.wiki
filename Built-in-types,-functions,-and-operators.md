@@ -17,6 +17,7 @@ Dhall language.
     * [`Natural/isZero`](#function-naturaliszero)
     * [`Natural/fold`](#function-naturalfold)
     * [`Natural/build`](#function-naturalbuild)
+    * [`Natural/show`](#function-naturalshow)
 * [`Integer`](#integer)
     * [Literals](#literals-integer)
 * [`Double`](#double)
@@ -538,6 +539,26 @@ Natural
 Natural/fold (Natural/build x) = x
 
 Natural/build (Natural/fold x) = x
+```
+
+## Function `Natural/show`
+
+### Example
+
+```bash
+$ dhall <<< 'Natural/show 42'
+```
+```haskell
+Text
+
+"42"
+```
+
+### Type
+
+```
+─────────────────────────────────
+Γ ⊢ Natural/show : Natural → Text
 ```
 
 # `Integer`
