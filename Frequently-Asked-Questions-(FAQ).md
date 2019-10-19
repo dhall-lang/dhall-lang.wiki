@@ -124,3 +124,24 @@ in  example // {
       } 
     } 
 ```
+
+## Why do empty lists require a type annotation?
+
+Dhall cannot infer a polymorphic type for an empty list because Dhall represents
+polymorphic values as functions of types, like this:
+
+```haskell
+\(a : Type) -> [] : List a
+```
+
+If the compiler treated an empty list literal as syntactic short-hand for
+the above polymorphic function then you'd get the unexpected behavior where
+a list literal is a function if the list has 0 elements but not a function
+otherwise.
+
+## Does Dhall support user-defined recursive types?
+
+No, but you can translate recursive code to non-recursive code by following
+this guide:
+
+[[How to translate recursive code to Dhall|How to translate recursive code to Dhall]]
