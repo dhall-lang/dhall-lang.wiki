@@ -31,33 +31,19 @@ This is because the interpreter does not know that the string fed in via standar
 input originally came from `./foo/bar.dhall`.  Therefore, the interpreter cannot
 process the relative import correctly.
 
-However, the relative import does work correctly if you feed a Dhall program
-importing that file to standard input, like this:
+However, the relative import does work correctly if you pass the program using
+the `--file` flag, like this:
 
 ```bash
-$ echo './foo/bar.dhall' | dhall
+$ dhall --file ./foo/bar.dhall
 ```
-```haskell
-Natural
-
+```dhall
 1
 ```
-
-In Bash, you can shorten this to:
-
-```bash
-$ dhall <<< './foo/bar.dhall'
-```
-```haskell
-Natural
-
-1
-```
-
 
 ## Can I create a function with default values for function arguments?
 
-The Dhall configuration language does not provide language support for functions with default-valued arguments.  However, you can create records of default values that you can selectively override with new values using the `//` operator.
+The Dhall configuration language provides language support for completing a record with default-valued fields using the `::` operator.
 
 For example, in Python you can write:
 
@@ -85,23 +71,26 @@ The Dhall equivalent of the above code would be:
 
 ```haskell
 let greet =
-        λ(args : { greeting : Text, name : Text })
-      → "${args.greeting}, ${args.name}!"
+          \(args : { greeting : Text, name : Text })
+      ->  "${args.greeting}, ${args.name}!"
 
-let default = { greeting = "Hello", name = "John" }
+let Greeting =
+      { Type = { greeting : Text, name : Text }
+      , default = { greeting = "Hello", name = "John" }
+      }
 
 in  ''
-    ${greet default}
-    ${greet (default ⫽ { greeting = "Hola" })}
-    ${greet (default ⫽ { name = "Jane" })}
-    ${greet { greeting = "Hola", name = "Jane" }}
+    ${greet Greeting::{=}}
+    ${greet Greeting::{ greeting = "Hola" }}
+    ${greet Greeting::{ name = "Jane" }}
+    ${greet Greeting::{ greeting = "Hola", name = "Jane" }}
     ''
 ```
 
 ... which produces the same result:
 
 ```bash
-$ dhall-to-text < test.dhall
+$ dhall text --file ./greet.dhall
 Hello, John!
 Hola, John!
 Hello, Jane!
@@ -129,8 +118,8 @@ You have to nest updates, like this:
 ```haskell
 let example = { coordinate = { x = 5, y = 3 }, element = "Hg" }
   
-in  example ⫽ { 
-      coordinate = example.coordinate ⫽ { 
+in  example // { 
+      coordinate = example.coordinate // { 
         x = example.coordinate.x + 1 
       } 
     } 
