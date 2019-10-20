@@ -76,7 +76,13 @@ $ dhall-to-yaml --help
 
 ### OS X
 
-To install the latest stable release, visit the release page here:
+You can either use `brew`:
+
+```bash
+$ brew install dhall-json
+```
+
+... or you can install the latest stable release by visiting the release page here:
 
 * [Releases - dhall-lang/dhall-haskell](https://github.com/dhall-lang/dhall-haskell/releases)
 
@@ -109,7 +115,7 @@ $ ./bin/dhall-to-yaml --help
 $ cp ./bin/dhall-to-{json,yaml} /usr/local/bin
 ```
 
-... and then run the following command to verify that the two
+Finally, run the following command to verify that the two
 executables are on your executable search `PATH`:
 
 ```bash
