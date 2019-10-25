@@ -52,12 +52,10 @@ Dhall language.
 ### Example
 
 ```bash
-$ dhall <<< 'Bool'
+$ dhall --annotate <<< 'Bool'
 ```
 ```haskell
-Type
-
-Bool
+Bool : Type
 ```
 
 ### Type
@@ -72,12 +70,10 @@ Bool
 ### Example
 
 ```bash
-$ dhall <<< 'True'
+$ dhall --annotate <<< 'True'
 ```
 ```haskell
-Bool
-
-True
+True : Bool
 ```
 
 ### Type
@@ -100,8 +96,6 @@ True
 $ dhall <<< 'if True then 3 else 5'
 ```
 ```haskell
-Natural
-
 3
 ```
 
@@ -133,8 +127,6 @@ if False then l else r = r
 $ dhall <<< 'True || False'
 ```
 ```haskell
-Bool
-
 True
 ```
 
@@ -172,8 +164,6 @@ x || (y && z) = (x || y) && (x || z)
 $ dhall <<< 'True && False'
 ```
 ```haskell
-Bool
-
 False
 ```
 
@@ -211,8 +201,6 @@ x && (y || z) = (x && y) || (x && z)
 $ dhall <<< 'True == False'
 ```
 ```haskell
-Bool
-
 False
 ```
 
@@ -244,8 +232,6 @@ True == x = x
 $ dhall <<< 'True != False'
 ```
 ```haskell
-Bool
-
 True
 ```
 
@@ -274,18 +260,17 @@ x != False = x
 ### Example
 
 ```bash
-$ dhall <<< 'Natural'
+$ dhall --annotate <<< 'Natural'
 ```
 ```haskell
-Type
-
-Natural
+Natural : Type
 ```
 
 ### Type
 
 ```
-Natural : Type
+──────────────────
+Γ ⊢ Natural : Type
 ```
 
 ## Literals: `Natural`
@@ -295,12 +280,10 @@ A `Natural` number literal is an unsigned non-negative integer
 ### Example
 
 ```bash
-$ dhall <<< '2'
+$ dhall --annotate <<< '2'
 ```
 ```haskell
-Natural
-
-2
+2 : Natural
 ```
 
 ### Type
@@ -324,8 +307,6 @@ n = 1 + 1 + … + 1 + 1  -- n times
 $ dhall <<< '2 + 3'
 ```
 ```haskell
-Natural
-
 5
 ```
 
@@ -355,8 +336,6 @@ x + 0 = x
 $ dhall <<< '2 * 3'
 ```
 ```haskell
-Natural
-
 6
 ```
 
@@ -394,8 +373,6 @@ x * (y + z) = (x * y) + (x * z)
 $ dhall <<< 'Natural/even 6'
 ```
 ```haskell
-Bool
-
 True
 ```
 
@@ -426,8 +403,6 @@ Natural/even (x * y) = Natural/even x || Natural/even y
 $ dhall <<< 'Natural/odd 6'
 ```
 ```haskell
-Bool
-
 False
 ```
 
@@ -458,8 +433,6 @@ Natural/odd (x * y) = Natural/odd x && Natural/odd y
 $ dhall <<< 'Natural/isZero 6'
 ```
 ```haskell
-Bool
-
 False
 ```
 
@@ -490,16 +463,12 @@ Natural/isZero (x * y) = Natural/isZero x || Natural/isZero y
 $ dhall <<< 'Natural/subtract 1 3'
 ```
 ```haskell
-Natural
-
 2
 ```
 ```bash
 $ dhall <<< 'Natural/subtract 3 1'
 ```
 ```haskell
-Natural
-
 0
 ```
 
@@ -530,8 +499,6 @@ Natural/subtract y (x + y) = x
 $ dhall <<< 'Natural/fold 40 Text (λ(t : Text) → t ++ "!") "Hello"'
 ```
 ```haskell
-Text
-
 "Hello!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 ```
 
@@ -562,8 +529,6 @@ Natural/fold (x * y) n s = Natural/fold x n (Natural/fold y n s)
 $ dhall <<< 'Natural/build (λ(natural : Type) → λ(succ : natural → natural) → λ(zero : natural) → succ (succ zero))'
 ```
 ```haskell
-Natural
-
 2
 ```
 
@@ -590,8 +555,6 @@ Natural/build (Natural/fold x) = x
 $ dhall <<< 'Natural/show 42'
 ```
 ```haskell
-Text
-
 "42"
 ```
 
@@ -607,12 +570,10 @@ Text
 ### Example
 
 ```bash
-$ dhall <<< 'Integer'
+$ dhall --annotate <<< 'Integer'
 ```
 ```haskell
-Type
-
-Integer
+Integer : Type
 ```
 
 ### Type
@@ -630,21 +591,17 @@ a negative integer prefixed with a `-`.
 ### Examples
 
 ```bash
-$ dhall <<< '+3'
+$ dhall --annotate <<< '+3'
 ```
 ```haskell
-Integer
-
-+3
++3 : Integer
 ```
 
 ```bash
-$ dhall <<< '-2'
+$ dhall --annotate <<< '-2'
 ```
 ```haskell
-Integer
-
--2
+-2 : Integer
 ```
 
 ### Type
@@ -659,12 +616,10 @@ Integer
 ### Example
 
 ```bash
-$ dhall <<< 'Double'
+$ dhall --annotate <<< 'Double'
 ```
 ```haskell
-Type
-
-Double
+Double : Type
 ```
 
 ### Type
@@ -682,21 +637,17 @@ A `Double` literal must have either at least one decimal place or an exponent
 ### Examples
 
 ```bash
-$ dhall <<< '3.14159'
+$ dhall --annotate <<< '3.14159'
 ```
 ```haskell
-Double
-
-3.14159
+3.14159 : Double
 ```
 
 ```bash
-$ dhall <<< '-2e10'
+$ dhall --annotate <<< '-2e10'
 ```
 ```haskell
-Double
-
--2.0e10
+-2.0e10 : Double
 ```
 
 ### Type
@@ -711,12 +662,10 @@ Double
 ### Example
 
 ```bash
-$ dhall <<< 'Text'
+$ dhall --annotate <<< 'Text'
 ```
 ```haskell
-Type
-
-Text
+Text : Type
 ```
 
 ### Type
@@ -734,12 +683,10 @@ escaping rules or a Nix-style multi-line string literal:
 ### Examples
 
 ```bash
-$ dhall <<< '"ABC"'
+$ dhall --annotate <<< '"ABC"'
 ```
 ```haskell
-Text
-
-"ABC"
+"ABC" : Text
 ```
 
 ```bash
@@ -751,8 +698,6 @@ $ dhall <<EOF
 > EOF
 ```
 ```haskell
-Text
-
 "Line 1\nLine 2\n"
 ```
 
@@ -777,8 +722,6 @@ Text
 $ dhall <<< '"Hello, " ++ "world!"'
 ```
 ```haskell
-Text
-
 "Hello, world!"
 ```
 
@@ -805,12 +748,10 @@ x ++ "" = x
 ### Example
 
 ```bash
-$ dhall <<< 'List'
+$ dhall --annotate <<< 'List'
 ```
 ```haskell
-Type → Type
-
-List
+List : Type → Type
 ```
 
 ### Type
@@ -830,20 +771,16 @@ An empty `List` literal must end with a type annotation.
 ### Examples
 
 ```bash
-$ dhall <<< '[ 1, 2, 3 ]'
+$ dhall --annotate <<< '[ 1, 2, 3 ]'
 ```
 ```haskell
-List Natural
-
-[ 1, 2, 3 ]
+[ 1, 2, 3 ] : List Natural
 ```
 
 ```bash
 dhall <<< '[] : List Natural'
 ```
 ```haskell
-List Natural
-
 [] : List Natural
 ```
 
@@ -869,8 +806,6 @@ List Natural
 $ dhall <<< '[ 1, 2, 3] # [ 4, 5, 6 ]'
 ```
 ```haskell
-List Natural
-
 [ 1, 2, 3, 4, 5, 6, ]
 ```
 
@@ -900,8 +835,6 @@ xs # ([] : List a) = xs
 $ dhall <<< 'List/fold Bool [True, False, True] Bool (λ(x : Bool) → λ(y : Bool) → x && y) True'
 ```
 ```haskell
-Bool
-
 False
 ```
 
@@ -930,9 +863,7 @@ List/fold a ([x] : List a) b c = c x
 $ dhall <<< 'List/build Natural (λ(list : Type) → λ(cons : Natural → list → list) → λ(nil : list) → cons 1 (cons 2 (cons 3 nil)))'
 ```
 ```haskell
-List Natural
-
-[1, 2, 3] : List Natural
+[1, 2, 3]
 ```
 
 ### Type
@@ -958,8 +889,6 @@ List/fold t (List/build t x) = x
 $ dhall <<< 'List/length Natural [ 1, 2, 3 ]'
 ```
 ```haskell
-Natural
-
 3
 ```
 
@@ -986,9 +915,7 @@ List/length t [ x ] = 1
 $ dhall <<< 'List/head Natural [ 1, 2, 3 ]'
 ```
 ```haskell
-Optional Natural
-
-[ 1 ] : Optional Natural
+Some 1
 ```
 
 ### Type
@@ -1001,17 +928,17 @@ Optional Natural
 ### Rules
 
 ```haskell
-List/head a ([] : List a) = [] : Optional a
+List/head a ([] : List a) = None a
 
 List/head a (xs # ys) =
       let combine =
               λ(a : Type)
             → λ(l : Optional a)
             → λ(r : Optional a)
-            → Optional/fold a l (Optional a) (λ(x : a) → [ x ] : Optional a) r
+            → Optional/fold a l (Optional a) (λ(x : a) → Some x) r
   in  combine a (List/head a xs) (List/head a ys)
 
-List/head a [ x ] = [ x ] : Optional a
+List/head a [ x ] = Some x
 ```
 
 ## Function: `List/last`
@@ -1022,9 +949,7 @@ List/head a [ x ] = [ x ] : Optional a
 $ dhall <<< 'List/last Natural [ 1, 2, 3 ]'
 ```
 ```haskell
-Optional Natural
-
-[ 3 ] : Optional Natural
+Some 3
 ```
 
 ### Type
@@ -1037,17 +962,17 @@ Optional Natural
 ### Rules
 
 ```haskell
-List/last a ([] : List a) = [] : Optional a
+List/last a ([] : List a) = None a
 
 List/last a (xs # ys) =
       let combine =
               λ(a : Type)
             → λ(l : Optional a)
             → λ(r : Optional a)
-            → Optional/fold a r (Optional a) (λ(x : a) → [ x ] : Optional a) l
+            → Optional/fold a r (Optional a) (λ(x : a) → Some x) l
   in  combine a (List/last a xs) (List/last a ys)
 
-List/last a [ x ] = [ x ] : Optional a
+List/last a [ x ] = Some x
 ```
 
 ## Function: `List/indexed`
@@ -1058,8 +983,6 @@ List/last a [ x ] = [ x ] : Optional a
 $ dhall <<< 'List/indexed Text [ "ABC", "DEF", "GHI" ]'
 ```
 ```haskell
-List { index : Natural, value : Text }
-
 [{ index = 0, value = "ABC" }, { index = 1, value = "DEF" }, { index = 2, value = "GHI" }] : List { index : Natural, value : Text }
 ```
 
@@ -1109,9 +1032,7 @@ List/indexed a [ x ] = [ { index = 0, value = x } ]
 $ dhall <<< 'List/reverse Natural [ 1, 2, 3 ]'
 ```
 ```haskell
-List Natural
-
-[ 3, 2, 1 ] : List Natural
+[ 3, 2, 1 ]
 ```
 
 ### Type
@@ -1136,12 +1057,10 @@ List/reverse a (xs # ys) = List/reverse a ys # List/reverse a xs
 ### Example
 
 ```bash
-$ dhall <<< 'Optional'
+$ dhall --annotate <<< 'Optional'
 ```
 ```haskell
-Type → Type
-
-Optional
+Optional : Type → Type
 ```
 
 ### Type
@@ -1159,21 +1078,17 @@ absent value using `None` followed by a type
 ### Example
 
 ```bash
-$ dhall <<< 'None Natural'
+$ dhall --annotate <<< 'None Natural'
 ```
 ```haskell
-Optional Natural
-
-None Natural
+None Natural : Optional Natural
 ```
 
 ```bash
-$ dhall <<< 'Some 1'
+$ dhall --annotate <<< 'Some 1'
 ```
 ```haskell
-Optional Natural
-
-Some 1
+Some 1 : Optional Natural
 ```
 
 ### Type
@@ -1198,8 +1113,6 @@ Some 1
 $ dhall <<< 'Optional/fold Text (Some "ABC") Text (λ(t : Text) → t) ""'
 ```
 ```haskell
-Text
-
 "ABC"
 ```
 
@@ -1226,9 +1139,7 @@ Optional/fold a (Some x) o j n = j x
 $ dhall <<< 'Optional/build Text (λ(optional : Type) → λ(just : Text → optional) → λ(nothing : optional) → just "abc")'
 ```
 ```haskell
-Optional Text
-
-[ "abc" ] : Optional Text
+Some "abc"
 ```
 
 ### Type
@@ -1255,21 +1166,17 @@ A record type is a sequence of 0 or more key-type pairs inside curly braces.
 ### Examples
 
 ```bash
-$ dhall <<< '{ foo : Natural, bar : Bool }'
+$ dhall --annotate <<< '{ foo : Natural, bar : Bool }'
 ```
 ```haskell
-Type
-
-{ foo : Natural, bar : Bool }
+{ foo : Natural, bar : Bool } : Type
 ```
 
 ```bash
-$ dhall <<< '{}'
+$ dhall --annotate <<< '{}'
 ```
 ```haskell
-Type
-
-{}
+{} : Type
 ```
 
 ### Rules
@@ -1288,21 +1195,17 @@ distinguish the empty record literal from the empty record type.
 ### Examples
 
 ```bash
-$ dhall <<< '{ foo = 1, bar = True }'
+$ dhall --annotate <<< '{ foo = 1, bar = True }'
 ```
 ```haskell
-{ foo : Natural, bar : Bool }
-
-{ foo = 1, bar = True }
+{ foo = 1, bar = True } : { foo : Natural, bar : Bool }
 ```
 
 ```bash
-$ dhall <<< '{=}'
+$ dhall --annotate <<< '{=}'
 ```
 ```haskell
-{}
-
-{=}
+{=} : {}
 ```
 
 ### Rules
@@ -1324,8 +1227,6 @@ The `⩓` operator recursively merges record types
 $ dhall <<< '{ foo : { bar : Bool } } ⩓ { foo : { baz : Text }, qux : List Natural }'
 ```
 ```haskell
-Type
-
 { foo : { bar : Bool, baz : Text }, qux : List Natural }
 ```
 
@@ -1352,8 +1253,6 @@ The `∧` operator recursively merges record values
 $ dhall <<< '{ foo = { bar = True } } ∧ { foo = { baz = "ABC" }, qux = [1, 2, 3] }'
 ```
 ```haskell
-{ foo : { bar : Bool, baz : Text }, qux : List Natural }
-
 { foo = { bar = True, baz = "ABC" }, qux = [ 1, 2, 3 ] }
 ```
 
@@ -1381,8 +1280,6 @@ record when they conflict
 $ dhall <<< '{ foo = 1, bar = True } ⫽ { foo = 2 }'
 ```
 ```haskell
-{ foo : Natural, bar : Bool }
-
 { foo = 2, bar = True }
 ```
 
