@@ -22,6 +22,7 @@ Dhall language.
     * [`Natural/toInteger`](#function-naturaltointeger)
 * [`Integer`](#integer)
     * [Literals](#literals-integer)
+    * [`Integer/toDouble`](#function-integertodouble)
 * [`Double`](#double)
     * [Literals](#literals-double)
 * [`Text`](#text)
@@ -572,6 +573,8 @@ $ dhall <<< 'Natural/show 42'
 
 ```bash
 $ dhall <<< 'Natural/toInteger 2'
+```
+```dhall
 +2
 ```
 
@@ -626,6 +629,31 @@ $ dhall --annotate <<< '-2'
 ```
 ────────────────
 Γ ⊢ ±n : Integer
+```
+
+## Function `Integer/toDouble`
+
+### Example
+
+```bash
+$ dhall <<< 'Integer/toDouble +2'
+```
+```dhall
+2.0
+```
+
+```bash
+$ dhall <<< 'Integer/toDouble -3'
+```
+```dhall
+-3.0
+```
+
+### Type
+
+```
+─────────────────────────────────────────
+Γ ⊢ Natural/toInteger : Natural → Integer
 ```
 
 # `Double`
