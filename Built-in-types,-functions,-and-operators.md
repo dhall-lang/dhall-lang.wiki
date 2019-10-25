@@ -19,6 +19,7 @@ Dhall language.
     * [`Natural/fold`](#function-naturalfold)
     * [`Natural/build`](#function-naturalbuild)
     * [`Natural/show`](#function-naturalshow)
+    * [`Natural/toInteger`](#function-naturaltointeger)
 * [`Integer`](#integer)
     * [Literals](#literals-integer)
 * [`Double`](#double)
@@ -563,6 +564,22 @@ $ dhall <<< 'Natural/show 42'
 ```
 ─────────────────────────────────
 Γ ⊢ Natural/show : Natural → Text
+```
+
+## Function `Natural/toInteger`
+
+### Example
+
+```bash
+$ dhall <<< 'Natural/toInteger 2'
++2
+```
+
+### Type
+
+```
+─────────────────────────────────────────
+Γ ⊢ Natural/toInteger : Natural → Integer
 ```
 
 # `Integer`
