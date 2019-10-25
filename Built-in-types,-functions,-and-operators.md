@@ -61,6 +61,7 @@ to get an intuition for how these keywords work.
     * [`⩓`](#operator--8)
     * [`∧`](#operator--9)
     * [`⫽`](#operator--10)
+    * [`::`](#operator--11)
 
 # `Bool`
 
@@ -1424,4 +1425,28 @@ x ⫽ {=} = x
 {=} ⫽ x = x
 
 (x ⫽ y) ⫽ z = x ⫽ (y ⫽ z)
+```
+
+## Operator: `::`
+
+
+The `::` operator auto-completes a record given a provided "schema" (a record containing
+the expected `Type` and `default` values):
+
+### Example
+
+```bash
+$ dhall <<EOF
+```
+```dhall
+let Example = { Type = { foo : Natural, bar : Bool }, default = { bar = False } }
+in  Example::{ foo = 1 }
+EOF
+{ bar = False, foo = 1 }
+```
+
+### Rules
+
+```dhall
+T::r = (T.default ⫽ r) : T.Type
 ```
