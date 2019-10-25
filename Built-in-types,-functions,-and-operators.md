@@ -7,6 +7,7 @@ Note that this page does not yet include certain keywords, such as:
 * `merge` - Used to consume unions
 * `toMap` - Used to convert records to dictionaries
 * `using`/`as` - Used to modify imports
+* `assert` - Used to write tests
 
 However, in the meantime you can still consult the [[Cheatsheet|Cheatsheet]]
 to get an intuition for how these keywords work.
