@@ -23,6 +23,7 @@ Dhall language.
 * [`Integer`](#integer)
     * [Literals](#literals-integer)
     * [`Integer/toDouble`](#function-integertodouble)
+    * [`Integer/show`](#function-integershow)
 * [`Double`](#double)
     * [Literals](#literals-double)
 * [`Text`](#text)
@@ -652,8 +653,33 @@ $ dhall <<< 'Integer/toDouble -3'
 ### Type
 
 ```
-─────────────────────────────────────────
-Γ ⊢ Natural/toInteger : Natural → Integer
+───────────────────────────────────────
+Γ ⊢ Integer/toDouble : Integer → Double
+```
+
+## Function `Integer/show`
+
+### Example
+
+```bash
+$ dhall <<< 'Integer/show +2'
+```
+```dhall
+"+2"
+```
+
+```bash
+$ dhall <<< 'Integer/show -3'
+```
+```dhall
+"-3"
+```
+
+### Type
+
+```
+─────────────────────────────────
+Γ ⊢ Integer/show : Integer → Text
 ```
 
 # `Double`
