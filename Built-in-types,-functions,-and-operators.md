@@ -26,6 +26,7 @@ Dhall language.
     * [`Integer/show`](#function-integershow)
 * [`Double`](#double)
     * [Literals](#literals-double)
+    * [`Double/show`](#function-doubleshow)
 * [`Text`](#text)
     * [Literals](#literals-text)
     * [`++`](#operator--6)
@@ -726,6 +727,31 @@ $ dhall --annotate <<< '-2e10'
 ```
 ────────────────
 Γ ⊢ n.n : Double
+```
+
+## Function `Double/show`
+
+### Example
+
+```bash
+$ dhall <<< 'Double/show 2.0'
+```
+```dhall
+"2.0"
+```
+
+```bash
+$ dhall <<< 'Double/show -1e2'
+```
+```dhall
+"-100"
+```
+
+### Type
+
+```
+───────────────────────────────
+Γ ⊢ Double/show : Double → Text
 ```
 
 # `Text`
