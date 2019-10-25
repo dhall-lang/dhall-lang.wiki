@@ -154,7 +154,10 @@
 
     { foo = 1, bar = Bool } ⫽ { bar = "Hi" } = { foo = 1, bar = "Hi" }
 
-    toMap { foo = 1, bar = 2 } = [ { mapKey = "foo", mapValue = 1 }, { mapKey = "bar", mapValue = 2 } ]
+    toMap { foo = 1, bar = 2 }
+    = [ { mapKey = "foo", mapValue = 1 }
+      , { mapKey = "bar", mapValue = 2 }
+      ]
 
     -- Record completion
     let Example = { Type = { foo : Natural, bar : Bool }, default = { bar = False } }
