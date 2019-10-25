@@ -1,6 +1,16 @@
 This section describes all of the types, functions, and operators built into the
 Dhall language.
 
+Note that this page does not yet include certain keywords, such as:
+
+* `let`/`in` - Used to define intermediate expressions
+* `merge` - Used to consume unions
+* `toMap` - Used to convert records to dictionaries
+* `using`/`as` - Used to modify imports
+
+However, in the meantime you can still consult the [[Cheatsheet|Cheatsheet]]
+to get an intuition for how these keywords work.
+
 * [`Bool`](#bool)
     * [Literals](#literals-bool)
     * [`if`/`then`/`else`](#construct-ifthenelse)
