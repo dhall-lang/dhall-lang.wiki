@@ -29,6 +29,7 @@ Dhall language.
     * [`Double/show`](#function-doubleshow)
 * [`Text`](#text)
     * [Literals](#literals-text)
+    * [`Text/show`](#function-textshow)
     * [`++`](#operator--6)
 * [`List`](#list)
     * [Literals](#literals-list)
@@ -809,6 +810,31 @@ $ dhall <<EOF
 
 ```dhall
 "abc…xyz" = "a" ++ "b" ++ "c" ++ … ++ "x" ++ "y" ++ "z"
+```
+
+## Function `Text/show`
+
+### Example
+
+```bash
+$ dhall <<< 'Text/show "ABC"'
+```
+```dhall
+"\"ABC\""
+```
+
+```bash
+$ dhall <<< 'Text/show "\n🎉"'
+```
+```dhall
+"\"\\n🎉\""
+```
+
+### Type
+
+```
+───────────────────────────
+Γ ⊢ Text/show : Text → Text
 ```
 
 ## Operator: `++`
