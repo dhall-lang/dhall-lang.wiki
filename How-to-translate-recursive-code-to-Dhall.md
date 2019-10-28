@@ -364,6 +364,11 @@ let result = SuccOdd (SuccEven (SuccOdd Zero))
 in  result
 ```
 
+## JSON
+
+You can see a real example of this pattern in the Prelude's support for
+[`JSON`](https://github.com/dhall-lang/dhall-lang/blob/master/Prelude/JSON/Type)
+
 ## Conclusion
 
 The general algorithm for translating recursive code to non-recursive code is
