@@ -117,9 +117,9 @@
 
     List/length Natural [ 2, 3, 5 ] = 3
 
-    List/head Natural [ 2, 3, 5 ] = [ 2 ] : Optional Natural
+    List/head Natural [ 2, 3, 5 ] = Some 2
 
-    List/last Natural [ 2, 3, 5 ] = [ 5 ] : Optional Natural
+    List/last Natural [ 2, 3, 5 ] = Some 5
 
     List/indexed Natural [ 2, 3, 5 ] = [ { index = 0, value = 2 }, { index = 1, value = 3 }, { index = 2, value = 5 } ]
 
