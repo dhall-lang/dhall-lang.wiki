@@ -93,6 +93,10 @@
 
     "Interpolation: ${Natural/show 2}" = "Interpolation: 2"
 
+    ''
+      ''${escaped interpolation}
+    '' = "\${escaped interpolation}\n"
+
     "ABC" ++ "DEF" = "ABCDEF"
 
     Text/show "Hello, world!" = "\"Hello, world!\""
