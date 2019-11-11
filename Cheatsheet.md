@@ -152,6 +152,10 @@
 
     { foo = 1, bar = Bool }.foo = 1
 
+    { foo = 1, bar = Bool }.{ foo } = { foo = 1 }
+
+    { foo = 1, bar = Bool }.({ foo : Natural }) = { foo = 1 }
+
     { foo = { bar = Bool } } ∧ { foo = { baz = "Hi" } } = { foo = { bar = Bool, baz = "Hi" } }
 
     { foo : { bar : Type } } ⩓ { foo : { baz : Text } } = { foo : { bar : Type, baz : Text } }
