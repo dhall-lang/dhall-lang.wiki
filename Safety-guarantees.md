@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - Safety Guarantees](https://docs.dhall-lang.org/discussions/Safety-guarantees.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 The Dhall configuration language is designed to be programmable without
 sacrificing safety.  This section explains in detail what safety guarantees the
 language provides for security-conscious people comparing Dhall to other
