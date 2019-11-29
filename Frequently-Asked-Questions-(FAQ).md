@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - Frequently Asked Questions (FAQ)](https://docs.dhall-lang.org/howtos/FAQ.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 ## Imports relative to my top-level file are not working
 
 All top-level imports are relative to the current working directory.  For example, if you
