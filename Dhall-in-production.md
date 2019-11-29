@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - Dhall in production](https://docs.dhall-lang.org/discussions/Dhall-in-production.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 This section covers confirmed uses of Dhall in production, including official integrations with other tools/ecosystems and use within companies.  You can open an issue if you would like to list your company or tool here:
 
 # Integrations
