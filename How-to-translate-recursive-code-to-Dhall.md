@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - How to translate recursive code to Dhall](https://docs.dhall-lang.org/howtos/How-to-translate-recursive-code-to-Dhall.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 The Dhall configuration language only provides built-in support for one
 recursive data type: `List`s.  However, the language does not provide native
 support for user-defined recursive types, recursive values, or recursive
