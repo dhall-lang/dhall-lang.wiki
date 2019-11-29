@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - Cheatsheet](https://docs.dhall-lang.org/howtos/Cheatsheet.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 ## Command line
 
 *   Feed Dhall expressions to `dhall`'s standard input to type-check and evaluate them:
