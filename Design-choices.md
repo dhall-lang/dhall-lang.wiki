@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - Design choices](https://docs.dhall-lang.org/discussions/Design-choices.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 This page centrally documents some commonly cited design decisions that come up
 in various feature requests and language proposals.  However, note that these
 decisions are not set in stone and we're open to changing our minds.  The
