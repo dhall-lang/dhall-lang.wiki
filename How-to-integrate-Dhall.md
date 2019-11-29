@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - How to integrate Dhall](https://docs.dhall-lang.org/howtos/How-to-integrate-Dhall.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 You can integrate the Dhall configuration language into your project in one of the following three ways:
 
 * Language support for reading Dhall configuration files (this is the only way to get _complete_ support for Dhall, including invoking Dhall functions from your application)
