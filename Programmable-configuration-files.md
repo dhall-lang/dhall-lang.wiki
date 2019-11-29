@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - Programmable configuration files](https://docs.dhall-lang.org/discussions/Programmable-configuration-files.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 This section describes what a "programmable configuration file" is and the types
 of problems that programmable configuration files solve.
 
