@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - How to type-check and normalize incomplete code](https://docs.dhall-lang.org/howtos/How-to-type-check-and-normalize-incomplete-code.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 You can type-check and normalize incomplete code by introducing a function argument named
 `TODO` that has the following type:
 
