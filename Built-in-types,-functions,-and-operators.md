@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - Built-in types, functions, and operators](https://docs.dhall-lang.org/references/Built-in-types.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 This section describes all of the types, functions, and operators built into the
 Dhall language.
 
