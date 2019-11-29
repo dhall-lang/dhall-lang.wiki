@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org` - Getting started: Generate JSON or YAML](https://docs.dhall-lang.org/tutorials/Getting-started_Generate-JSON-or-YAML.html)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 This tutorial teaches you how to:
 
 * install the `dhall-to-json` and `dhall-to-yaml` executables
