@@ -1,3 +1,9 @@
+This page has moved to [`docs.dhall-lang.org`](https://docs.dhall-lang.org/discussions/)
+
+This copy of the page will no longer be kept up-to-date
+
+------
+
 The Dhall wiki is organized into the following [four sections][documentation]:
 
 ## Discussion
